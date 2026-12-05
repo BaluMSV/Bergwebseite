@@ -1,8 +1,23 @@
 # Bahnberge.de
 
 Statische Website für Wanderungen mit der Bahn ab München. Die Seiten liegen
-als HTML-, CSS- und JavaScript-Dateien im Projektstamm; ein Build-Schritt ist
-nicht erforderlich.
+als HTML-, CSS- und JavaScript-Dateien im Projektstamm.
+
+## Regionsseiten
+
+Die kurzen Regionsbeschreibungen stehen zentral in
+`data/regionDescriptions.json`. Die Gipfellisten werden aus den Einträgen in
+`data/summits.js` und den Regionszuordnungen in `data/mountainRegions.js`
+erzeugt. Zum Aktualisieren der HTML-Seiten:
+
+```sh
+python scripts/generate_region_content.py
+```
+
+Das Skript schreibt Beschreibung und Gipfellinks direkt in die HTML-Dateien.
+Der IONOS-Workflow führt es vor dem Upload automatisch aus. Mit
+`python scripts/generate_region_content.py --check` lässt sich prüfen, ob alle
+Regionsseiten aktuell sind.
 
 ## Leaflet-Karten
 

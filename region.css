@@ -47,8 +47,54 @@
   text-align: right;
 }
 
+.region-content {
+  max-width: 900px;
+  margin: 28px auto 48px;
+  color: #43483f;
+  line-height: 1.65;
+}
+
+.region-description {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+
+.region-content h2 {
+  margin: 0 0 12px;
+  color: #252a24;
+  font-size: 22px;
+}
+
+.region-summit-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.region-summit-list a {
+  color: #286849;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.region-summit-list a:hover {
+  text-decoration: underline;
+}
+
+.region-empty {
+  margin: 0;
+  color: #7c8177;
+}
+
 @media (max-width: 600px) {
   .region-map-frame {
     min-height: 400px;
+  }
+
+  .region-content {
+    margin-top: 22px;
   }
 }

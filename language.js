@@ -64,6 +64,14 @@
     "Kontakt": { en: "Contact", es: "Contacto" },
     "Besucher:": { en: "Visitors:", es: "Visitantes:" },
     "← Zurück zur Karte": { en: "← Back to map", es: "← Volver al mapa" },
+    "Gipfel und Ziele in der Region": {
+      en: "Peaks and destinations in this region",
+      es: "Cumbres y destinos de esta región"
+    },
+    "Für diese Region sind derzeit keine Gipfelseiten zugeordnet.": {
+      en: "No peak pages are currently assigned to this region.",
+      es: "Actualmente no hay páginas de cumbres asignadas a esta región."
+    },
     "Auf einen Blick": { en: "At a glance", es: "De un vistazo" },
     "Impressionen": { en: "Gallery", es: "Imágenes" },
     "Anreise": { en: "Getting there", es: "Cómo llegar" },
