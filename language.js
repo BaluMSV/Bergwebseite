@@ -76,6 +76,9 @@
     "Impressionen": { en: "Gallery", es: "Imágenes" },
     "Anreise": { en: "Getting there", es: "Cómo llegar" },
     "Tour": { en: "Hike", es: "Ruta" },
+    "Höhe": { en: "Elevation", es: "Altitud" },
+    "Weglänge": { en: "Distance", es: "Distancia" },
+    "Details": { en: "Details", es: "Detalles" },
     "Anreise planen": { en: "Plan your journey", es: "Planifica el viaje" },
     "Tour planen": { en: "Plan your hike", es: "Planifica la ruta" },
     "Entfernungen und Tourangaben sind beispielhafte Orientierungswerte. Bitte Route, Bedingungen und aktuelle Hinweise vor einer Tour selbst prüfen.": {
@@ -128,6 +131,7 @@
 
   const dynamicTranslations = {
     en: [
+      [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Elevation gain: not specified"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Travel from Munich Central Station: $1 minutes"],
       [/^Anreise ab München Hbf: (.+)$/, "Travel from Munich Central Station: $1"],
       [/^Ungefähre Anreisedauer ab München Hauptbahnhof \(Orientierungswert\): (.+)$/, "Approximate travel time from Munich Central Station (guide): $1"],
@@ -138,6 +142,7 @@
       [/^Max (.+) °C · Min (.+) °C$/, "Max $1 °C · Min $2 °C"]
     ],
     es: [
+      [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Desnivel de subida: no especificado"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Viaje desde la estación central de Múnich: $1 minutos"],
       [/^Anreise ab München Hbf: (.+)$/, "Viaje desde la estación central de Múnich: $1"],
       [/^Ungefähre Anreisedauer ab München Hauptbahnhof \(Orientierungswert\): (.+)$/, "Duración aproximada desde la estación central de Múnich (orientativa): $1"],

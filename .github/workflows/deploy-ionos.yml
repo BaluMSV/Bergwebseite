@@ -23,6 +23,9 @@ jobs:
       - name: Generate region page content
         run: python3 scripts/generate_region_content.py
 
+      - name: Generate summit page content
+        run: python3 scripts/generate_summit_content.py
+
       - name: Generate sitemap
         run: python3 scripts/generate_sitemap.py
 

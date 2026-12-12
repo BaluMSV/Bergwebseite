@@ -19,6 +19,28 @@ Der IONOS-Workflow führt es vor dem Upload automatisch aus. Mit
 `python scripts/generate_region_content.py --check` lässt sich prüfen, ob alle
 Regionsseiten aktuell sind.
 
+## Gipfelseiten
+
+Die Tourenbeschreibungen werden im Feld `tour` des jeweiligen Gipfels in
+`data/gipfelseite.js` gepflegt, die externen Tourenlinks in
+`data/Touren-links.js`. Nach einer Änderung aktualisiert folgender Befehl
+Beschreibungen und Links direkt in den HTML-Seiten:
+
+```sh
+python scripts/generate_summit_content.py
+```
+
+Der IONOS-Workflow führt das Skript vor dem Upload automatisch aus. Mit
+`python scripts/generate_summit_content.py --check` lässt sich prüfen, ob die
+HTML-Seiten aktuell sind. Änderungen direkt an den generierten Texten und
+Tourenlinks im HTML werden beim Generieren überschrieben.
+
+Die Gipfelhöhe steht im Feld `elevation`. Weglänge und Höhenmeter im Aufstieg
+stehen gemeinsam im Textfeld `distance` in `data/gipfelseite.js`, zum Beispiel
+`distance: "ca. 7 km · 850 hm im Aufstieg",`. Nicht bekannte Höhenmeter sind
+als „nicht angegeben“ gekennzeichnet. Der Wert muss zur beschriebenen Tour
+passen; er lässt sich nicht allein aus der Gipfelhöhe ableiten.
+
 ## Leaflet-Karten
 
 Leaflet 1.9.4 wird lokal aus `vendor/leaflet/dist/` geladen. Die Website nutzt
@@ -120,9 +142,7 @@ Ohne Angabe oder bei `false` bleibt die bisherige Berechnung unverändert.
 
 ## Outdooractive-Links
 
-Die Tour-Schaltfläche auf den Gipfelseiten heißt **Details** und führt weiterhin
-zur bisherigen Tourplanung. Wenn für den Gipfel ein Outdooractive-Link
-hinterlegt ist, öffnet sich dieser zusätzlich in einem neuen Tab. Die Links
-werden zentral in `Data/Touren-links.js` gepflegt: Trage die URL jeweils beim
-passenden Gipfel-Schlüssel zwischen die Anführungszeichen ein. Zwei bereits
-vorhandene Outdooractive-Links sind dort übernommen.
+Die Schaltfläche **Details** führt direkt zur externen Tour und öffnet sie in
+einem neuen Tab. **Tour planen** führt separat zur internen Tourplanung. Die
+externen URLs werden zentral in `data/Touren-links.js` gepflegt und durch den
+oben beschriebenen Generator in die Gipfelseiten übernommen.

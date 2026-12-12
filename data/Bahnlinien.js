@@ -4,7 +4,7 @@ window.BahnbergeData.lines = [
       name: "Verbindung München – Garmisch-Partenkirchen",
       travelTimes: { "Hauptbahnhof": 85, "Ostbahnhof": 100, "Pasing": 80, "Donnersbergerbrücke": 90, "Harras": 100 },
       transferCounts: { "Hauptbahnhof": 0, "Ostbahnhof": 1, "Pasing": 0, "Donnersbergerbrücke": 1, "Harras": 1 },
-      segmentTravelTimes: [6, 23, 11, 6, 5, 4, 6, 10, 6, 4],
+      segmentTravelTimes: [6, 23, 11, 6, 5, 4, 3, 3, 10, 6, 4],
       // Beliebig viele [Breitengrad, Längengrad]-Zwischenpunkte formen den Linienverlauf.
       coordinates: [
         [48.140778, 11.554272],
@@ -14,6 +14,7 @@ window.BahnbergeData.lines = [
         [47.776931, 11.140416],
         [47.721010, 11.158590],
         [47.682591, 11.192956],
+        [47.634261, 11.218177],
         [47.601823, 11.188172],
         [47.559448, 11.139452],
         [47.530353, 11.114939],

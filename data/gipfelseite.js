@@ -25,7 +25,7 @@
     wank: {
       name: "Wank",
       elevation: "1.780 m",
-      distance: "ca. 6,5 km ab Garmisch-Partenkirchen (einfach)",
+      distance: "ca. 6,5 km ab Garmisch-Partenkirchen (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Garmisch-Partenkirchen",
       region: "Estergebirge",
@@ -36,7 +36,7 @@
     "watzmann-hocheck": {
       name: "Watzmann Hocheck",
       elevation: "2.651 m",
-      distance: "ca. 21 km ab Wimbachbrücke (Hin- und Rückweg)",
+      distance: "ca. 21 km ab Wimbachbrücke (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Berchtesgaden",
       region: "Berchtesgadener Alpen",
@@ -47,7 +47,7 @@
     nebelhorn: {
       name: "Nebelhorn",
       elevation: "2.224 m",
-      distance: "ca. 8 km ab Oberstdorf (einfach)",
+      distance: "ca. 8 km ab Oberstdorf (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Oberstdorf",
       region: "Allgäuer Alpen",
@@ -58,7 +58,7 @@
     wallberg: {
       name: "Wallberg",
       elevation: "1.722 m",
-      distance: "ca. 6 km ab Talstation (einfach)",
+      distance: "ca. 6 km ab Talstation (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Tegernsee",
       region: "Mangfallgebirge",
@@ -69,7 +69,7 @@
     kampenwand: {
       name: "Kampenwand",
       elevation: "1.668 m",
-      distance: "ca. 5 km ab Aschau (einfach)",
+      distance: "ca. 5 km ab Aschau (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Aschau im Chiemgau",
       region: "Chiemgauer Alpen",
@@ -80,7 +80,7 @@
     "westliche-karwendelspitze": {
       name: "Westliche Karwendelspitze",
       elevation: "2.385 m",
-      distance: "ca. 3 km ab Bergstation (einfach)",
+      distance: "ca. 3 km ab Bergstation (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Mittenwald",
       region: "Karwendel",
@@ -91,7 +91,7 @@
     zugspitze: {
       name: "Zugspitze",
       elevation: "2.962 m",
-      distance: "ca. 21 km ab Garmisch (über Reintal, einfach)",
+      distance: "ca. 21 km ab Garmisch (über Reintal, einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -102,7 +102,7 @@
     herzogstand: {
       name: "Herzogstand",
       elevation: "1.731 m",
-      distance: "ca. 4,5 km ab Kesselberg (einfach)",
+      distance: "ca. 4,5 km ab Kesselberg (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Kochel",
       region: "Bayerische Voralpen",
@@ -113,7 +113,7 @@
     wendelstein: {
       name: "Wendelstein",
       elevation: "1.838 m",
-      distance: "ca. 3 km ab Mitteralm (einfach)",
+      distance: "ca. 3 km ab Mitteralm (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Bayrischzell",
       region: "Mangfallgebirge",
@@ -124,7 +124,7 @@
     brecherspitz: {
       name: "Brecherspitz",
       elevation: "1.685 m",
-      distance: "ca. 7 km ab Neuhaus (Rundtour)",
+      distance: "ca. 7 km ab Neuhaus (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Fischhausen-Neuhaus",
       region: "Mangfallgebirge",
@@ -135,7 +135,7 @@
     jochberg: {
       name: "Jochberg",
       elevation: "1.565 m",
-      distance: "ca. 7 km ab Kesselberg (Rundtour)",
+      distance: "ca. 7 km ab Kesselberg (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Kochel am See",
       region: "Bayerische Voralpen",
@@ -146,7 +146,7 @@
     seebensee: {
       name: "Seebensee",
       elevation: "1.657 m",
-      distance: "ca. 10 km ab Ehrwald (Rundtour)",
+      distance: "ca. 10 km ab Ehrwald (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Ehrwald-Zugspitzbahn",
       region: "Mieminger Kette",
@@ -157,7 +157,7 @@
     "ehrwalder-alm": {
       name: "Ehrwalder Alm",
       elevation: "1.502 m",
-      distance: "Je nach Tour ab Bergstation",
+      distance: "Je nach Tour ab Bergstation · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Ehrwald-Zugspitzbahn",
       region: "Mieminger Kette",
@@ -168,7 +168,7 @@
     brandnerschrofen: {
       name: "Brandnerschrofen",
       elevation: "1.881 m",
-      distance: "ca. 8 km ab Tegelbergbahn (Rundtour)",
+      distance: "ca. 8 km ab Tegelbergbahn (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Füssen",
       region: "Ammergauer Alpen",
@@ -179,7 +179,7 @@
     laber: {
       name: "Laber",
       elevation: "1.682 m",
-      distance: "ca. 6 km ab Oberammergau (einfach)",
+      distance: "ca. 6 km ab Oberammergau (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Oberammergau",
       region: "Ammergauer Alpen",
@@ -190,7 +190,7 @@
     hoernle: {
       name: "Hörnle",
       elevation: "1.548 m",
-      distance: "ca. 8 km ab Bad Kohlgrub (Rundtour)",
+      distance: "ca. 8 km ab Bad Kohlgrub (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Bad Kohlgrub",
       region: "Ammergauer Alpen",
@@ -201,7 +201,7 @@
     hochstaufen: {
       name: "Hochstaufen",
       elevation: "1.771 m",
-      distance: "ca. 12 km ab Bad Reichenhall (Rundtour)",
+      distance: "ca. 12 km ab Bad Reichenhall (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Bad Reichenhall",
       region: "Chiemgauer Alpen",
@@ -212,7 +212,7 @@
     hochfelln: {
       name: "Hochfelln",
       elevation: "1.674 m",
-      distance: "ca. 12 km ab Bergen (Hin- und Rückweg)",
+      distance: "ca. 12 km ab Bergen (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Ruhpolding",
       region: "Chiemgauer Alpen",
@@ -223,7 +223,7 @@
     jenner: {
       name: "Jenner",
       elevation: "1.874 m",
-      distance: "ca. 8 km ab Königssee (Rundtour)",
+      distance: "ca. 8 km ab Königssee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Berchtesgaden",
       region: "Berchtesgadener Alpen",
@@ -234,7 +234,7 @@
     baumgartenschneid: {
       name: "Baumgartenschneid",
       elevation: "1.448 m",
-      distance: "ca. 10 km ab Tegernsee (Rundtour)",
+      distance: "ca. 10 km ab Tegernsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Tegernsee",
       region: "Mangfallgebirge",
@@ -245,7 +245,7 @@
     brauneck: {
       name: "Brauneck",
       elevation: "1.555 m",
-      distance: "ca. 7 km ab Lenggries (einfach)",
+      distance: "ca. 7 km ab Lenggries (einfach) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Lenggries",
       region: "Bayerische Voralpen",
@@ -256,7 +256,7 @@
     taubenstein: {
       name: "Taubenstein",
       elevation: "1.693 m",
-      distance: "ca. 6 km ab Spitzingsee (Rundtour)",
+      distance: "ca. 6 km ab Spitzingsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Fischhausen-Neuhaus",
       region: "Mangfallgebirge",
@@ -267,7 +267,7 @@
     daniel: {
       name: "Daniel",
       elevation: "2.340 m",
-      distance: "ca. 12 km ab Lähn (Rundtour)",
+      distance: "ca. 12 km ab Lähn (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Lähn",
       region: "Ammergauer Alpen",
@@ -278,7 +278,7 @@
     pyramidenspitze: {
       name: "Pyramidenspitze",
       elevation: "1.997 m",
-      distance: "ca. 15 km ab Durchholzen (Rundtour)",
+      distance: "ca. 15 km ab Durchholzen (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Kufstein",
       region: "Kaisergebirge",
@@ -289,7 +289,7 @@
     "berchtesgadener-hochthron": {
       name: "Berchtesgadener Hochthron",
       elevation: "1.972 m",
-      distance: "ca. 11 km ab St. Leonhard (Rundtour)",
+      distance: "ca. 11 km ab St. Leonhard (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "schwarz",
       station: "Salzburg Hbf",
       region: "Berchtesgadener Alpen",
@@ -300,7 +300,7 @@
     kehlstein: {
       name: "Kehlstein",
       elevation: "1.881 m",
-      distance: "ca. 7 km ab Obersalzberg (Rundtour)",
+      distance: "ca. 7 km ab Obersalzberg (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Berchtesgaden",
       region: "Berchtesgadener Alpen",
@@ -311,7 +311,7 @@
     gindelalmschneid: {
       name: "Gindelalmschneid",
       elevation: "1.335 m",
-      distance: "ca. 10 km ab Schliersee (Rundtour)",
+      distance: "ca. 10 km ab Schliersee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Schliersee",
       region: "Mangfallgebirge",
@@ -322,7 +322,7 @@
     fockenstein: {
       name: "Fockenstein",
       elevation: "1.564 m",
-      distance: "ca. 11 km ab Bad Wiessee (Rundtour)",
+      distance: "ca. 11 km ab Bad Wiessee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Gmund",
       region: "Bayerische Voralpen",
@@ -333,7 +333,7 @@
     benediktenwand: {
       name: "Benediktenwand",
       elevation: "1.800 m",
-      distance: "ca. 17 km ab Benediktbeuern (Rundtour)",
+      distance: "ca. 17 km ab Benediktbeuern (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Benediktbeuern",
       region: "Bayerische Voralpen",
@@ -344,7 +344,7 @@
     blomberg: {
       name: "Blomberg",
       elevation: "1.248 m",
-      distance: "ca. 7 km ab Bad Tölz (Rundtour)",
+      distance: "ca. 7 km ab Bad Tölz (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Bad Tölz",
       region: "Bayerische Voralpen",
@@ -355,7 +355,7 @@
     heimgarten: {
       name: "Heimgarten",
       elevation: "1.791 m",
-      distance: "ca. 10 km ab Ohlstadt (Rundtour)",
+      distance: "ca. 10 km ab Ohlstadt (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Ohlstadt",
       region: "Bayerische Voralpen",
@@ -366,7 +366,7 @@
     hirschberg: {
       name: "Hirschberg",
       elevation: "1.670 m",
-      distance: "ca. 12 km ab Kreuth (Rundtour)",
+      distance: "ca. 12 km ab Kreuth (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Tegernsee",
       region: "Mangfallgebirge",
@@ -377,7 +377,7 @@
     krottenkopf: {
       name: "Krottenkopf",
       elevation: "2.086 m",
-      distance: "ca. 18 km ab Eschenlohe (Rundtour)",
+      distance: "ca. 18 km ab Eschenlohe (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Eschenlohe",
       region: "Estergebirge",
@@ -388,7 +388,7 @@
     "hoher-fricken": {
       name: "Hoher Fricken",
       elevation: "1.940 m",
-      distance: "ca. 12 km ab Farchant (Rundtour)",
+      distance: "ca. 12 km ab Farchant (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Farchant",
       region: "Estergebirge",
@@ -399,7 +399,7 @@
     kramerspitz: {
       name: "Kramerspitz",
       elevation: "1.985 m",
-      distance: "ca. 14 km ab Garmisch-Partenkirchen (Rundtour)",
+      distance: "ca. 14 km ab Garmisch-Partenkirchen (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -410,7 +410,7 @@
     eckbauer: {
       name: "Eckbauer",
       elevation: "1.237 m",
-      distance: "ca. 6 km ab Garmisch-Partenkirchen (Rundtour)",
+      distance: "ca. 6 km ab Garmisch-Partenkirchen (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -421,7 +421,7 @@
     osterfelderkopf: {
       name: "Osterfelderkopf",
       elevation: "2.060 m",
-      distance: "ca. 5 km ab Kreuzeckbahn-Bergstation (Rundtour)",
+      distance: "ca. 5 km ab Kreuzeckbahn-Bergstation (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -432,7 +432,7 @@
     "hohe-kiste": {
       name: "Hohe Kiste",
       elevation: "1.922 m",
-      distance: "ca. 14 km ab Eschenlohe (Rundtour)",
+      distance: "ca. 14 km ab Eschenlohe (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Eschenlohe",
       region: "Estergebirge",
@@ -443,7 +443,7 @@
     breitenstein: {
       name: "Breitenstein",
       elevation: "1.622 m",
-      distance: "ca. 10 km ab Fischbachau (Rundtour)",
+      distance: "ca. 10 km ab Fischbachau (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Fischbachau",
       region: "Mangfallgebirge",
@@ -454,7 +454,7 @@
     seebergkopf: {
       name: "Seebergkopf",
       elevation: "1.538 m",
-      distance: "ca. 9 km ab Bayrischzell (Rundtour)",
+      distance: "ca. 9 km ab Bayrischzell (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Bayrischzell",
       region: "Mangfallgebirge",
@@ -465,7 +465,7 @@
     rosskopf: {
       name: "Roßkopf",
       elevation: "1.579 m",
-      distance: "ca. 7 km ab Spitzingsee (Rundtour)",
+      distance: "ca. 7 km ab Spitzingsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Fischhausen-Neuhaus",
       region: "Mangfallgebirge",
@@ -476,7 +476,7 @@
     rotwand: {
       name: "Rotwand",
       elevation: "1.884 m",
-      distance: "ca. 10 km ab Spitzingsee (Rundtour)",
+      distance: "ca. 10 km ab Spitzingsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Fischhausen-Neuhaus",
       region: "Mangfallgebirge",
@@ -487,7 +487,7 @@
     leutaschklamm: {
       name: "Leutaschklamm",
       elevation: "1.038 m",
-      distance: "ca. 4 km durch die Klamm (Hin- und Rückweg)",
+      distance: "ca. 4 km durch die Klamm (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Mittenwald",
       region: "Karwendel",
@@ -498,7 +498,7 @@
     "hoher-kranzberg": {
       name: "Hoher Kranzberg",
       elevation: "1.391 m",
-      distance: "ca. 8 km ab Mittenwald (Rundtour)",
+      distance: "ca. 8 km ab Mittenwald (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Mittenwald",
       region: "Karwendel",
@@ -509,7 +509,7 @@
     neureuth: {
       name: "Neureuth",
       elevation: "1.261 m",
-      distance: "ca. 7 km ab Tegernsee (Rundtour)",
+      distance: "ca. 7 km ab Tegernsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Tegernsee",
       region: "Mangfallgebirge",
@@ -520,7 +520,7 @@
     riederstein: {
       name: "Riederstein",
       elevation: "1.207 m",
-      distance: "ca. 7 km ab Tegernsee (Rundtour)",
+      distance: "ca. 7 km ab Tegernsee (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Tegernsee",
       region: "Mangfallgebirge",
@@ -531,7 +531,7 @@
     hoellentalangerhuette: {
       name: "Höllentalangerhütte",
       elevation: "1.387 m",
-      distance: "ca. 11 km ab Hammersbach (Hin- und Rückweg)",
+      distance: "ca. 11 km ab Hammersbach (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -542,7 +542,7 @@
     blaueishuette: {
       name: "Blaueishütte",
       elevation: "1.680 m",
-      distance: "ca. 13 km ab Hintersee (Hin- und Rückweg)",
+      distance: "ca. 13 km ab Hintersee (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Berchtesgaden",
       region: "Berchtesgadener Alpen",
@@ -553,7 +553,7 @@
     kreuzjoch: {
       name: "Kreuzjoch",
       elevation: "1.719 m",
-      distance: "ca. 10 km ab Kreuzeckbahn-Bergstation (Rundtour)",
+      distance: "ca. 10 km ab Kreuzeckbahn-Bergstation (Rundtour) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -564,7 +564,7 @@
     wettersteinalm: {
       name: "Wettersteinalm",
       elevation: "1.464 m",
-      distance: "Je nach Tour ab Garmisch-Partenkirchen",
+      distance: "Je nach Tour ab Garmisch-Partenkirchen · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Garmisch-Partenkirchen",
       region: "Wettersteingebirge",
@@ -575,7 +575,7 @@
     dammkarhuette: {
       name: "Dammkarhütte",
       elevation: "1.650 m",
-      distance: "Je nach Zustieg ab Mittenwald",
+      distance: "Je nach Zustieg ab Mittenwald · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "rot",
       station: "Mittenwald",
       region: "Karwendel",
@@ -586,7 +586,7 @@
     ferchensee: {
       name: "Ferchensee",
       elevation: "1.065 m",
-      distance: "ca. 10 km ab Mittenwald (Hin- und Rückweg)",
+      distance: "ca. 10 km ab Mittenwald (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben",
       difficulty: "blau",
       station: "Mittenwald",
       region: "Karwendel",
@@ -612,7 +612,7 @@
   document.querySelector(".summit-title").textContent = summit.name;
 
   const facts = [
-    ["Höhenmeter", summit.elevation],
+    ["Höhe", summit.elevation],
     ["Weglänge", summit.distance],
     ["Schwierigkeit", summit.difficulty],
     ["Zielbahnhof", summit.station],
@@ -640,19 +640,9 @@
     travelDuration,
     document.querySelector(".travel-quadrant [data-plan='anreise']")
   );
-  document.querySelector("[data-tour]").textContent = summit.tour;
   document.querySelectorAll("[data-plan]").forEach(link => {
     const plan = link.dataset.plan;
     link.href = `planung.html?gipfel=${encodeURIComponent(page.dataset.summit)}&art=${encodeURIComponent(plan)}`;
-    if (plan === "tour") {
-      link.firstChild.textContent = "Details ";
-      const outdooractiveUrl = window.outdooractiveLinks?.[page.dataset.summit];
-      if (outdooractiveUrl) {
-        link.addEventListener("click", () => {
-          window.open(outdooractiveUrl, "_blank", "noopener,noreferrer");
-        });
-      }
-    }
   });
 
   const slideshow = document.querySelector("[data-slideshow]");

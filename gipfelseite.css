@@ -223,6 +223,10 @@ body {
   text-decoration: none;
 }
 
+.tour-quadrant [data-plan="tour"] {
+  margin-top: 8px;
+}
+
 .sample-note {
   margin: 15px 2px 0;
   color: #878b82;
