@@ -11,7 +11,21 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="site-header">
+  <header class="site-header home-header">
+    <details class="home-menu">
+      <summary class="home-menu-toggle">
+        <span class="visually-hidden">Menü</span>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </summary>
+      <nav class="home-menu-links" aria-label="Themen">
+        <a href="wank.html" data-weekly-summit>Tour der Woche</a>
+        <a href="wanderregionen.html">Wanderregionen</a>
+        <a href="tipps-zum-wandern.html">Tipps zum Wandern mit der Bahn</a>
+        <a href="bahnlinien.html">Bahnlinien</a>
+      </nav>
+    </details>
     <div class="language-picker">
       <span aria-hidden="true">🌐</span>
       <span class="visually-hidden">Sprache wählen</span>
@@ -28,6 +42,12 @@
         <option value="es" data-flag="es">Español</option>
       </select>
     </div>
+    <label class="season-switch">
+      <span class="season-current"><span aria-hidden="true">🥾</span> <span>Sommermodus</span></span>
+      <input class="visually-hidden" type="checkbox" role="switch" aria-label="Wintermodus (gesperrt)" disabled>
+      <span class="season-switch-track" aria-hidden="true"></span>
+      <span class="season-locked"><span aria-hidden="true">🎿</span> <span>Wintermodus (gesperrt)</span></span>
+    </label>
     <div class="site-masthead">
       <a class="site-title" href="#start">Bahnberge.de</a>
       <p>Zum Wandern mit dem Zug ab München in die Berge</p>
@@ -35,34 +55,8 @@
   </header>
 
   <main id="start">
-    <nav class="home-tiles" aria-label="Themen">
-      <a class="home-tile" href="wank.html" data-weekly-summit>
-        <span class="home-tile-label">Tour der Woche</span>
-        <span class="home-tile-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="home-tile" href="wanderregionen.html">
-        <span class="home-tile-label">Wanderregionen</span>
-        <span class="home-tile-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="home-tile" href="tipps-zum-wandern.html">
-        <span class="home-tile-label">Tipps zum Wandern mit der Bahn</span>
-        <span class="home-tile-arrow" aria-hidden="true">↗</span>
-      </a>
-      <a class="home-tile" href="bahnlinien.html">
-        <span class="home-tile-label">Bahnlinien</span>
-        <span class="home-tile-arrow" aria-hidden="true">↗</span>
-      </a>
-    </nav>
-
     <section class="map-section" id="karte" aria-labelledby="map-title">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">Interaktive Übersicht</p>
-          <h1 id="map-title">Bahnverbindungen von München in die Berge</h1>
-          <p class="intro-copy">Plane deine nächste Bahnfahrt in die Berge.</p>
-        </div>
-        <span class="map-hint">Karte verschieben und zoomen</span>
-      </div>
+      <h1 id="map-title" class="visually-hidden">Bahnverbindungen von München in die Berge</h1>
       <section class="route-planner" aria-label="Einstellungen für die Tourensuche">
         <div class="planner-top-row">
           <label class="planner-field" for="departure-station">
@@ -104,6 +98,25 @@
       </div>
     </section>
 
+    <nav class="home-tiles" aria-label="Themen">
+      <a class="home-tile" href="wank.html" data-weekly-summit>
+        <span class="home-tile-label">Tour der Woche</span>
+        <span class="home-tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="wanderregionen.html">
+        <span class="home-tile-label">Wanderregionen</span>
+        <span class="home-tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="tipps-zum-wandern.html">
+        <span class="home-tile-label">Tipps zum Wandern mit der Bahn</span>
+        <span class="home-tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="bahnlinien.html">
+        <span class="home-tile-label">Bahnlinien</span>
+        <span class="home-tile-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
+
     <section class="info-section" id="info" aria-labelledby="info-title">
       <p class="eyebrow">Über diese Karte</p>
       <h2 id="info-title">Orte und Wege entdecken</h2>
@@ -121,6 +134,7 @@
   <script src="data/Zielbahnhöfe.js"></script>
   <script src="data/summits.js"></script>
   <script src="tour-der-woche.js"></script>
+  <script src="navigation.js"></script>
   <script src="data/Bahnlinien.js"></script>
   <script src="data/hikes.js"></script>
   <script src="data/mountainRegions.js"></script>

@@ -19,6 +19,9 @@
       es: "Viaja en tren desde Múnich a la montaña para hacer senderismo"
     },
     "Themen": { en: "Topics", es: "Temas" },
+    "Menü": { en: "Menu", es: "Menú" },
+    "Sommermodus": { en: "Summer mode", es: "Modo verano" },
+    "Wintermodus (gesperrt)": { en: "Winter mode (locked)", es: "Modo invierno (bloqueado)" },
     "Tour der Woche": { en: "Hike of the week", es: "Ruta de la semana" },
     "Wanderregionen": { en: "Hiking regions", es: "Regiones de senderismo" },
     "Tipps zum Wandern mit der Bahn": {
@@ -101,7 +104,7 @@
     "Planung": { en: "Planning", es: "Planificación" },
     "Feedback": { en: "Feedback", es: "Comentarios" },
     "Wetter für": { en: "Weather for", es: "El tiempo en" },
-    "Wanderwetter": { en: "Hiking weather", es: "Tiempo para senderismo" },
+    "Wanderwetter einblenden": { en: "Show hiking weather", es: "Mostrar el tiempo" },
     "Wanderwetter ausblenden": { en: "Hide hiking weather", es: "Ocultar el tiempo" },
     "Prognosetag": { en: "Forecast day", es: "Día del pronóstico" },
     "Wetter-Eignung am Tag": { en: "Hiking conditions for the day", es: "Condiciones para la ruta" },
@@ -131,6 +134,7 @@
 
   const dynamicTranslations = {
     en: [
+      [/^Tour der Woche: (.+)$/, "Hike of the week: $1"],
       [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Elevation gain: not specified"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Travel from Munich Central Station: $1 minutes"],
       [/^Anreise ab München Hbf: (.+)$/, "Travel from Munich Central Station: $1"],
@@ -142,6 +146,7 @@
       [/^Max (.+) °C · Min (.+) °C$/, "Max $1 °C · Min $2 °C"]
     ],
     es: [
+      [/^Tour der Woche: (.+)$/, "Ruta de la semana: $1"],
       [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Desnivel de subida: no especificado"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Viaje desde la estación central de Múnich: $1 minutos"],
       [/^Anreise ab München Hbf: (.+)$/, "Viaje desde la estación central de Múnich: $1"],

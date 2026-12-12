@@ -776,7 +776,7 @@
 
       toggle.className = "weather-map-toggle";
       toggle.type = "button";
-      toggle.textContent = "Wanderwetter";
+      toggle.textContent = "Wanderwetter einblenden";
       toggle.setAttribute("aria-pressed", "false");
       panel.className = "weather-map-panel";
       panel.hidden = true;
@@ -907,7 +907,7 @@
       toggle.addEventListener("click", () => {
         weatherEnabled = !weatherEnabled;
         toggle.setAttribute("aria-pressed", String(weatherEnabled));
-        toggle.textContent = weatherEnabled ? "Wanderwetter ausblenden" : "Wanderwetter";
+        toggle.textContent = weatherEnabled ? "Wanderwetter ausblenden" : "Wanderwetter einblenden";
         panel.hidden = !weatherEnabled;
         if (weatherEnabled) {
           updateWeatherOverlay();

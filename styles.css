@@ -96,6 +96,57 @@ body {
   color: #286849;
 }
 
+.home-menu {
+  position: absolute;
+  z-index: 1000;
+  top: 20px;
+  left: max(5vw, 24px);
+}
+
+.home-menu-toggle {
+  display: grid;
+  width: 38px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #e7e6de;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #60665c;
+  cursor: pointer;
+  list-style: none;
+}
+
+.home-menu-toggle::-webkit-details-marker {
+  display: none;
+}
+
+.home-menu-links {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  display: grid;
+  width: min(260px, calc(100vw - 30px));
+  padding: 6px;
+  border: 1px solid #e7e6de;
+  border-radius: 8px;
+  background: #fffefa;
+  box-shadow: 0 5px 16px rgba(43, 49, 36, .12);
+}
+
+.home-menu-links a {
+  padding: 10px 12px;
+  border-radius: 5px;
+  color: #343b32;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.home-menu-links a:hover {
+  background: #edf4ec;
+  color: #286849;
+}
+
 .language-picker {
   position: absolute;
   top: 20px;
@@ -119,6 +170,73 @@ body {
   font: 600 11px "Segoe UI", Arial, sans-serif;
 }
 
+.season-switch {
+  position: absolute;
+  top: 62px;
+  right: max(5vw, 24px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid #e7e6de;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #60665c;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+
+.season-current {
+  color: #286849;
+}
+
+.season-locked {
+  color: #767a72;
+}
+
+.season-current > [aria-hidden="true"],
+.season-locked > [aria-hidden="true"] {
+  font-size: 16px;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.season-switch-track {
+  position: relative;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: #c8cbc5;
+}
+
+.season-switch-track::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .2);
+  content: "";
+  transition: transform .2s ease;
+}
+
+.season-switch input:checked + .season-switch-track {
+  background: #286849;
+}
+
+.season-switch input:checked + .season-switch-track::after {
+  transform: translateX(16px);
+}
+
+.season-switch input:focus-visible + .season-switch-track {
+  outline: 3px solid #82ad84;
+  outline-offset: 2px;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -139,7 +257,7 @@ main {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
-  margin: 0 0 35px;
+  margin: 24px 0 0;
 }
 
 .home-tile {
@@ -176,14 +294,6 @@ main {
   scroll-margin-top: 22px;
 }
 
-.section-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
-}
-
 .eyebrow {
   margin: 0 0 8px;
   color: #286849;
@@ -197,19 +307,6 @@ h1 {
   margin: 0;
   font-size: clamp(28px, 4vw, 40px);
   letter-spacing: -1.2px;
-}
-
-.intro-copy {
-  margin: 9px 0 0;
-  color: #7c8177;
-  font-size: 12px;
-}
-
-.map-hint {
-  padding-bottom: 2px;
-  color: #7c8177;
-  font-size: 11px;
-  white-space: nowrap;
 }
 
 .route-planner {
@@ -829,6 +926,7 @@ h1 {
 }
 
 .site-header a:focus-visible,
+.home-menu-toggle:focus-visible,
 .site-nav a:focus-visible,
 .language-picker select:focus-visible,
 .language-picker-trigger:focus-visible,
@@ -837,6 +935,12 @@ h1 {
 .search-input-row input:focus-visible {
   outline: 3px solid #82ad84;
   outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .home-header {
+    padding-top: 100px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -852,6 +956,20 @@ h1 {
     padding: 5px;
   }
 
+  .home-menu {
+    top: 12px;
+    left: 15px;
+  }
+
+  .home-header {
+    padding-top: 90px;
+  }
+
+  .season-switch {
+    top: 50px;
+    right: 15px;
+  }
+
   .language-picker select {
     max-width: 93px;
     font-size: 10px;
@@ -865,7 +983,6 @@ h1 {
   .home-tiles {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 9px;
-    margin-bottom: 28px;
   }
 
   .home-tile {
@@ -876,12 +993,6 @@ h1 {
 
   main {
     padding: 27px 15px 38px;
-  }
-
-  .section-heading {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 10px;
   }
 
   .route-planner {

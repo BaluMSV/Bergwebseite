@@ -1,9 +1,9 @@
 (() => {
   "use strict";
 
-  const weeklyLink = document.querySelector("[data-weekly-summit]");
+  const weeklyLinks = document.querySelectorAll("[data-weekly-summit]");
   const summits = window.BahnbergeData?.summits;
-  if (!weeklyLink || !Array.isArray(summits) || summits.length === 0) return;
+  if (weeklyLinks.length === 0 || !Array.isArray(summits) || summits.length === 0) return;
 
   const today = new Date();
   const currentMonday = new Date(Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()));
@@ -12,6 +12,8 @@
   const weekIndex = Math.floor(currentMonday.getTime() / 604800000);
   const summit = summits[weekIndex % summits.length];
 
-  weeklyLink.href = summit.page;
-  weeklyLink.setAttribute("aria-label", `Tour der Woche: ${summit.name}`);
+  weeklyLinks.forEach(link => {
+    link.href = summit.page;
+    link.setAttribute("aria-label", `Tour der Woche: ${summit.name}`);
+  });
 })();
