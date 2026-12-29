@@ -13,6 +13,8 @@ def main():
     urlset = ElementTree.Element(f"{{{NAMESPACE}}}urlset")
 
     for page in sorted(ROOT.glob("*.html")):
+        if page.name == "404.html":
+            continue
         location = SITE_URL + ("/" if page.name == "index.html" else f"/{page.name}")
         url = ElementTree.SubElement(urlset, f"{{{NAMESPACE}}}url")
         ElementTree.SubElement(url, f"{{{NAMESPACE}}}loc").text = location

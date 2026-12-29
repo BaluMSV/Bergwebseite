@@ -107,8 +107,13 @@ Der Workflow löscht keine Dateien auf dem Webspace. Du kannst ihn zum ersten
 Mal unter **Actions > Deploy to IONOS > Run workflow** manuell starten und das
 Ergebnis dort prüfen. Vor jedem Upload erzeugt
 `scripts/generate_sitemap.py` eine neue `sitemap.xml` aus allen HTML-Seiten im
-Projektstamm. Die Sitemap verwendet `https://bahnberge.de` als Hauptdomain und
-wird zusammen mit den übrigen Website-Dateien hochgeladen.
+Projektstamm außer der Fehlerseite `404.html`. Die Sitemap verwendet
+`https://bahnberge.de` als Hauptdomain und wird zusammen mit den übrigen
+Website-Dateien hochgeladen.
+
+`.htaccess` zeigt bei unbekannten Adressen `404.html` an und komprimiert CSS,
+JavaScript, SVG, XML und das Favicon, sofern der Webserver `mod_deflate`
+unterstützt.
 
 Vor dem Upload entfernt der Workflow `scripts`, `README.md`,
 `images/Piktogramm.pptx` und `Bahn.jpg` aus seiner temporären Arbeitskopie.

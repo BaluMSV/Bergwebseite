@@ -67,6 +67,16 @@
     "Kontakt": { en: "Contact", es: "Contacto" },
     "Besucher:": { en: "Visitors:", es: "Visitantes:" },
     "← Zurück zur Karte": { en: "← Back to map", es: "← Volver al mapa" },
+    "Seite nicht gefunden – Bahnberge.de": {
+      en: "Page not found – Bahnberge.de",
+      es: "Página no encontrada – Bahnberge.de"
+    },
+    "Seite nicht gefunden": { en: "Page not found", es: "Página no encontrada" },
+    "Diese Adresse gibt es nicht. Vielleicht wurde die Seite verschoben oder die Adresse enthält einen Tippfehler.": {
+      en: "This address does not exist. The page may have moved or the address may contain a typo.",
+      es: "Esta dirección no existe. Puede que la página se haya movido o que la dirección tenga un error."
+    },
+    "Wanderregionen entdecken →": { en: "Discover hiking regions →", es: "Descubre las regiones de senderismo →" },
     "Gipfel und Ziele in der Region": {
       en: "Peaks and destinations in this region",
       es: "Cumbres y destinos de esta región"
