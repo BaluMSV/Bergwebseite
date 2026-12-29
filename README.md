@@ -2,6 +2,8 @@
 
 Statische Website für Wanderungen mit der Bahn ab München. Die Seiten liegen
 als HTML-, CSS- und JavaScript-Dateien im Projektstamm.
+Das mehrgrößige `favicon.ico` im Projektstamm wird von Browsern automatisch
+als Website-Symbol verwendet.
 
 ## Regionsseiten
 
