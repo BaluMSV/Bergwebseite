@@ -21,7 +21,7 @@ window.BahnbergeData.lines = [
         [47.491037, 11.097511]
       ],
       color: "#bb5545",
-      page: "verbindung.html"
+      page: "garmisch.html"
     },
     {
       name: "Bahnverbindung München – Oberstdorf",

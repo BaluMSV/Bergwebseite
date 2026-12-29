@@ -79,9 +79,6 @@
     <loc>https://bahnberge.de/estergebirge.html</loc>
   </url>
   <url>
-    <loc>https://bahnberge.de/feedback.html</loc>
-  </url>
-  <url>
     <loc>https://bahnberge.de/ferchensee.html</loc>
   </url>
   <url>
@@ -196,9 +193,6 @@
     <loc>https://bahnberge.de/mittenwald.html</loc>
   </url>
   <url>
-    <loc>https://bahnberge.de/muenchen.html</loc>
-  </url>
-  <url>
     <loc>https://bahnberge.de/nationalpark-berchtesgaden.html</loc>
   </url>
   <url>
@@ -218,9 +212,6 @@
   </url>
   <url>
     <loc>https://bahnberge.de/pidinger-gebiet.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/planung.html</loc>
   </url>
   <url>
     <loc>https://bahnberge.de/pyramidenspitze.html</loc>
@@ -265,25 +256,10 @@
     <loc>https://bahnberge.de/tipps-zum-wandern.html</loc>
   </url>
   <url>
-    <loc>https://bahnberge.de/tour-der-woche.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/verbindung.html</loc>
-  </url>
-  <url>
     <loc>https://bahnberge.de/wallberg.html</loc>
   </url>
   <url>
     <loc>https://bahnberge.de/wanderregionen.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/wanderung-kufstein-bayrischzell.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/wanderung-lenggries-tegernsee.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/wanderung-mittenwald-garmisch.html</loc>
   </url>
   <url>
     <loc>https://bahnberge.de/wanderung-schliersee-tegernsee.html</loc>
@@ -314,8 +290,5 @@
   </url>
   <url>
     <loc>https://bahnberge.de/zugspitze.html</loc>
-  </url>
-  <url>
-    <loc>https://bahnberge.de/zwischenhalt.html</loc>
   </url>
 </urlset>

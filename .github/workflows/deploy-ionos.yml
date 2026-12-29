@@ -26,6 +26,9 @@ jobs:
       - name: Generate summit page content
         run: python3 scripts/generate_summit_content.py
 
+      - name: Generate internal links
+        run: python3 scripts/generate_links.py
+
       - name: Generate sitemap
         run: python3 scripts/generate_sitemap.py
 

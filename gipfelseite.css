@@ -234,6 +234,27 @@ body {
   line-height: 1.6;
 }
 
+.summit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin: 18px 2px 0;
+  font-size: 13px;
+}
+
+.summit-links p {
+  margin: 0;
+}
+
+.summit-links span {
+  color: #7c8177;
+}
+
+.summit-links a {
+  color: #286849;
+  font-weight: 600;
+}
+
 a:focus-visible,
 button:focus-visible {
   outline: 3px solid #83ab87;

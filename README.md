@@ -43,6 +43,20 @@ stehen gemeinsam im Textfeld `distance` in `data/gipfelseite.js`, zum Beispiel
 als „nicht angegeben“ gekennzeichnet. Der Wert muss zur beschriebenen Tour
 passen; er lässt sich nicht allein aus der Gipfelhöhe ableiten.
 
+## Interne Links
+
+`scripts/generate_links.py` schreibt Links direkt ins HTML: Gipfelseiten
+verlinken ihren Bahnhof und ihre Wanderregion; Bahnhofsseiten listen die
+Gipfel, Regionen und Wanderungen von Bahnhof zu Bahnhof auf. Die Blöcke zwischen
+`internal-links:start` und `internal-links:end` werden überschrieben. Der
+IONOS-Workflow führt das Skript vor dem Upload aus; mit
+`python scripts/generate_links.py --check` lässt sich der Stand prüfen.
+
+Unfertige Seiten und Hilfsseiten tragen
+`<meta name="robots" content="noindex">` und fehlen dadurch in der Sitemap.
+Sobald eine Seite fertig ist, genügt es, diese Zeile zu entfernen und
+`generate_links.py` erneut auszuführen.
+
 ## Leaflet-Karten
 
 Leaflet 1.9.4 wird lokal aus `vendor/leaflet/dist/` geladen. Die Website nutzt
@@ -107,7 +121,7 @@ Der Workflow löscht keine Dateien auf dem Webspace. Du kannst ihn zum ersten
 Mal unter **Actions > Deploy to IONOS > Run workflow** manuell starten und das
 Ergebnis dort prüfen. Vor jedem Upload erzeugt
 `scripts/generate_sitemap.py` eine neue `sitemap.xml` aus allen HTML-Seiten im
-Projektstamm außer der Fehlerseite `404.html`. Die Sitemap verwendet
+Projektstamm ohne `noindex`. Die Sitemap verwendet
 `https://bahnberge.de` als Hauptdomain und wird zusammen mit den übrigen
 Website-Dateien hochgeladen.
 

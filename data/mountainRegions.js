@@ -25,7 +25,7 @@ window.BahnbergeData.mountainRegions = [
       weatherLocation: { name: "Garmisch-Partenkirchen", latitude: 47.4917, longitude: 11.0955 },
       coordinates: [[47.484477, 11.096606], [47.416055, 10.932215], [47.383328, 10.949668], 
       [47.379495, 11.165475], [47.452430, 11.242835]],
-      railwayPage: "verbindung.html",
+      railwayPage: "garmisch.html",
       page: "wetterstein.html"
     },
     {
@@ -38,7 +38,7 @@ window.BahnbergeData.mountainRegions = [
       [47.572659, 11.252149],
       [47.495818, 11.208174]
     ],
-      railwayPage: "verbindung.html",
+      railwayPage: "garmisch.html",
       page: "estergebirge.html"
     },
     {
