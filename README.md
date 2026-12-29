@@ -115,6 +115,13 @@ Website-Dateien hochgeladen.
 JavaScript, SVG, XML und das Favicon, sofern der Webserver `mod_deflate`
 unterstützt.
 
+Außerdem legt `.htaccess` fest, wie lange Browser Dateien speichern: HTML wird
+bei jedem Aufruf nachgefragt, eigene CSS- und JavaScript-Dateien bleiben eine
+Stunde, Bilder und Favicon 7 Tage und `vendor` 30 Tage gespeichert. Nach einem
+Update kann ein Besucher daher bis zu eine Stunde lang noch alte CSS- oder
+JavaScript-Dateien sehen. Wird eine Bibliothek in `vendor` aktualisiert, sollte
+sie einen neuen Pfad bekommen.
+
 Vor dem Upload entfernt der Workflow `scripts`, `README.md`,
 `images/Piktogramm.pptx` und `Bahn.jpg` aus seiner temporären Arbeitskopie.
 Neue Dateien, die nicht öffentlich sein sollen, müssen in diesem Schritt
