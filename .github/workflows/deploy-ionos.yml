@@ -29,6 +29,9 @@ jobs:
       - name: Generate sitemap
         run: python3 scripts/generate_sitemap.py
 
+      - name: Remove files that must not be published
+        run: rm -rf scripts README.md images/Piktogramm.pptx Bahn.jpg
+
       - name: Install SFTP password helper
         run: |
           sudo apt-get update

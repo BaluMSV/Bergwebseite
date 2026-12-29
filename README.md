@@ -108,6 +108,12 @@ Ergebnis dort prüfen. Vor jedem Upload erzeugt
 Projektstamm. Die Sitemap verwendet `https://bahnberge.de` als Hauptdomain und
 wird zusammen mit den übrigen Website-Dateien hochgeladen.
 
+Vor dem Upload entfernt der Workflow `scripts`, `README.md`,
+`images/Piktogramm.pptx` und `Bahn.jpg` aus seiner temporären Arbeitskopie.
+Neue Dateien, die nicht öffentlich sein sollen, müssen in diesem Schritt
+ergänzt werden. Zusätzlich sperrt `.htaccess` den Webzugriff auf `.py`-,
+`.pyc`-, `.md`- und `.pptx`-Dateien.
+
 
 ## E-Mail-Versand des Kontaktformulars
 
