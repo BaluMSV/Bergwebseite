@@ -1,24 +1,90 @@
 {
-  "allgaeuer-hochalpen.html": "Die Allgäuer Hochalpen rund um Oberstdorf verbinden aussichtsreiche Gipfel mit alpinem Gelände. Ein bekanntes Ziel der Region ist das Nebelhorn; die Detailseite bietet weitere Informationen zur Tour.",
-  "ammergauer-alpen.html": "Rund um Oberammergau bieten die Ammergauer Alpen abwechslungsreiche Wanderziele. Mit Laber und Hörnle sind sowohl markante Aussichtspunkte als auch bekannte Gipfel vertreten.",
-  "berchtesgadener-land.html": "Im Berchtesgadener Land treffen markante Gipfel und alpine Ausflugsziele aufeinander. Zu den hier erfassten Zielen gehören der Berchtesgadener Hochthron, der Kehlstein und die Blaueishütte.",
-  "berge-um-reutte.html": "Die Karte zeigt den Ausschnitt rund um Reutte im Tiroler Außerfern und ordnet die umliegende Berglandschaft räumlich ein.",
-  "brauneckgebiet.html": "Rund um Lenggries liegen beliebte Wanderberge wie das Brauneck und die Benediktenwand. Die Detailseiten geben einen Überblick zu den einzelnen Zielen.",
-  "chiemgauer-alpen.html": "Die Chiemgauer Alpen erstrecken sich südlich des Chiemsees und bieten vielfältige Wanderziele. Der Hochfelln ist eines der hier näher vorgestellten Ziele.",
-  "danielgebiet.html": "Das Danielgebiet bei Lermoos umfasst markante Gipfel im Tiroler Außerfern. Im Mittelpunkt der hier erfassten Ziele steht der Daniel.",
-  "estergebirge.html": "Zwischen Garmisch-Partenkirchen und dem Walchensee liegt das Estergebirge mit aussichtsreichen Gipfeln. Dazu zählen der Wank, der Krottenkopf, der Hohe Fricken und die Hohe Kiste.",
-  "fuessener-berge.html": "Die Füssener Berge bilden eine abwechslungsreiche Bergkulisse im Ostallgäu. Ein Ziel mit eigener Detailseite ist der Brandnerschrofen.",
-  "herzogstand-region.html": "Zwischen Kochelsee und Walchensee prägt die Herzogstandregion die Voralpenlandschaft. Herzogstand und Heimgarten gehören zu den hier erfassten Wanderzielen.",
-  "jochberg-region.html": "Die Jochbergregion liegt zwischen Kochelsee und Walchensee. Der Jochberg ist ein beliebter Aussichtsgipfel und das zentrale Ziel dieser Regionsseite.",
-  "kampenwand-region.html": "Die Kampenwand prägt das Berggebiet oberhalb von Aschau im Chiemgau. Auf der Gipfelseite findest du weitere Informationen zu diesem markanten Chiemgauer Ziel.",
-  "karwendel.html": "Das Karwendel rund um Mittenwald verbindet hochalpine Gipfel mit Ausflugszielen in den Tälern. Die Auswahl reicht von der Westlichen Karwendelspitze bis zum Ferchensee.",
-  "lenggries-region.html": "Rund um Lenggries finden sich vielseitige Ziele für Wanderungen in den Bayerischen Voralpen. Dazu gehören der Fockenstein und der Blomberg.",
-  "mieminger-kette.html": "Die Mieminger Kette prägt die Bergwelt südlich von Ehrwald. Zu den hier erfassten Zielen gehören der Seebensee und die Ehrwalder Alm.",
-  "nationalpark-berchtesgaden.html": "Der Nationalpark Berchtesgaden schützt eine eindrucksvolle alpine Landschaft. Watzmann Hocheck und Jenner sind zwei der Ziele mit eigener Detailseite.",
-  "pidinger-gebiet.html": "Das Pidinger Gebiet liegt am Nordrand der Berchtesgadener Alpen. Der Hochstaufen ist ein markanter Gipfel dieser Region.",
-  "spitzingsee.html": "Das Spitzingseegebiet ist ein beliebtes Wandergebiet in den Bayerischen Voralpen. Rotwand, Taubenstein und Brecherspitz zählen zu den hier vorgestellten Zielen.",
-  "tegernsee-region.html": "Rund um den Tegernsee liegen zahlreiche bekannte Wanderziele der Bayerischen Voralpen. Die Auswahl umfasst unter anderem Wallberg, Hirschberg und Baumgartenschneid.",
-  "wendelsteingebiet.html": "Das Wendelsteingebiet zwischen Bayrischzell und dem Inntal bietet abwechslungsreiche Wanderziele. Neben dem Wendelstein gehören auch Breitenstein und Seebergkopf zur Auswahl.",
-  "wetterstein.html": "Rund um Garmisch-Partenkirchen bietet das Wettersteingebirge bekannte Gipfel und Ausflugsziele. Dazu zählen Zugspitze, Kramerspitz und Osterfelderkopf.",
-  "wilder-kaiser.html": "Das Kaisergebirge ist für seine markanten Felsgipfel bekannt. Die Pyramidenspitze gehört zu den hier erfassten Zielen und hat eine eigene Detailseite."
+  "allgaeuer-hochalpen.html": {
+    "page": "Die Allgäuer Hochalpen rund um Oberstdorf verbinden aussichtsreiche Gipfel mit alpinem Gelände. Ein bekanntes Ziel der Region ist das Nebelhorn; die Detailseite bietet weitere Informationen zur Tour.",
+    "overview": "Die Allgäuer Hochalpen südlich von Oberstdorf umfassen schroffe Gipfel, alpine Täler und artenreiche Bergwiesen. Neben bekannten Höhenwegen gibt es zahlreiche anspruchsvolle Touren; alpine Erfahrung, Ausrüstung und ein realistischer Zeitplan sind unerlässlich."
+  },
+  "ammergauer-alpen.html": {
+    "page": "Rund um Oberammergau bieten die Ammergauer Alpen abwechslungsreiche Wanderziele. Mit Laber und Hörnle sind sowohl markante Aussichtspunkte als auch bekannte Gipfel vertreten.",
+    "overview": "Die Ammergauer Alpen verbinden bewaldete Vorberge, offene Almen und markante Gipfel zwischen Oberammergau und dem Außerfern. Laber und Hörnle stehen für unterschiedliche Tourenlängen und Schwierigkeiten in einer vielseitigen Berglandschaft."
+  },
+  "berchtesgadener-land.html": {
+    "page": "Im Berchtesgadener Land treffen markante Gipfel und alpine Ausflugsziele aufeinander. Zu den hier erfassten Zielen gehören der Berchtesgadener Hochthron, der Kehlstein und die Blaueishütte.",
+    "overview": "Das Berchtesgadener Land verbindet alpine Bergkulissen mit Tälern, Seen und bekannten Aussichtspunkten. Viele Wanderungen führen in die Nähe des Nationalparks; für hochalpine Ziele sind sorgfältige Vorbereitung und passende Bergerfahrung erforderlich."
+  },
+  "berge-um-reutte.html": {
+    "page": "Die Karte zeigt den Ausschnitt rund um Reutte im Tiroler Außerfern und ordnet die umliegende Berglandschaft räumlich ein.",
+    "overview": "Rund um Reutte liegen abwechslungsreiche Berge zwischen Lechtal und Alpenrand. Wälder, Almen und aussichtsreiche Höhenwege bieten Ziele für unterschiedliche Kondition; für längere Gipfeltouren sind Wetterlage und Rückreise mit der Bahn mitzuplanen."
+  },
+  "brauneckgebiet.html": {
+    "page": "Rund um Lenggries liegen beliebte Wanderberge wie das Brauneck und die Benediktenwand. Die Detailseiten geben einen Überblick zu den einzelnen Zielen.",
+    "overview": "Das Brauneck bei Lenggries bietet aussichtsreiche Wege über Almen und grasige Gipfel. Je nach Route geht es gemütlich auf Panoramawegen oder sportlich hinauf zu den höheren Gipfeln der Bayerischen Voralpen."
+  },
+  "chiemgauer-alpen.html": {
+    "page": "Die Chiemgauer Alpen erstrecken sich südlich des Chiemsees und bieten vielfältige Wanderziele. Der Hochfelln ist eines der hier näher vorgestellten Ziele.",
+    "overview": "Die Chiemgauer Alpen sind geprägt von sanften Grasbergen, Almen und weiten Ausblicken auf den Chiemsee. Viele Routen eignen sich für genussvolle Wanderungen; weitere höhere Ziele bieten auch sportliche Anstiege."
+  },
+  "danielgebiet.html": {
+    "page": "Das Danielgebiet bei Lermoos umfasst markante Gipfel im Tiroler Außerfern. Im Mittelpunkt der hier erfassten Ziele steht der Daniel.",
+    "overview": "Das Danielgebiet im Tiroler Außerfern wird von aussichtsreichen Gipfeln über dem Ehrwalder Becken geprägt. Der Daniel und seine Nachbarberge bieten anspruchsvolle Touren mit großem Höhenunterschied; alpine Erfahrung und sichere Bedingungen sind wichtig."
+  },
+  "estergebirge.html": {
+    "page": "Zwischen Garmisch-Partenkirchen und dem Walchensee liegt das Estergebirge mit aussichtsreichen Gipfeln. Dazu zählen der Wank, der Krottenkopf, der Hohe Fricken und die Hohe Kiste.",
+    "overview": "Das Estergebirge liegt zwischen Loisach- und Isartal und ist für lange, ruhige Bergtouren bekannt. Krottenkopf, Hohe Kiste und Hoher Fricken bieten weite Ausblicke, verlangen auf ihren ausgedehnten Aufstiegen jedoch Ausdauer und gute Planung."
+  },
+  "fuessener-berge.html": {
+    "page": "Die Füssener Berge bilden eine abwechslungsreiche Bergkulisse im Ostallgäu. Ein Ziel mit eigener Detailseite ist der Brandnerschrofen.",
+    "overview": "Die Füssener Berge verbinden aussichtsreiche Voralpengipfel mit Seen und dem historischen Alpenrand. Wanderungen rund um Füssen reichen von leichten Wegen bis zu steileren Gipfelanstiegen und eröffnen immer wieder Blicke auf das Voralpenland."
+  },
+  "herzogstand-region.html": {
+    "page": "Zwischen Kochelsee und Walchensee prägt die Herzogstandregion die Voralpenlandschaft. Herzogstand und Heimgarten gehören zu den hier erfassten Wanderzielen.",
+    "overview": "Zwischen Kochelsee und Walchensee verbinden sich aussichtsreiche Höhenwege mit eindrucksvollen Blicken auf das Alpenvorland. Der Herzogstand ist ein beliebtes Ziel; auf den Bergwegen sind Kondition und passende Ausrüstung wichtig."
+  },
+  "jochberg-region.html": {
+    "page": "Die Jochbergregion liegt zwischen Kochelsee und Walchensee. Der Jochberg ist ein beliebter Aussichtsgipfel und das zentrale Ziel dieser Regionsseite.",
+    "overview": "Der Jochberg erhebt sich zwischen Kochelsee und Walchensee und belohnt den Aufstieg mit einem weiten Rundumblick. In der Umgebung führen Wege durch Wälder und über aussichtsreiche Bergrücken; an schönen Tagen ist mit vielen Wandernden zu rechnen."
+  },
+  "kampenwand-region.html": {
+    "page": "Die Kampenwand prägt das Berggebiet oberhalb von Aschau im Chiemgau. Auf der Gipfelseite findest du weitere Informationen zu diesem markanten Chiemgauer Ziel.",
+    "overview": "Die gezackte Silhouette der Kampenwand ist weithin sichtbar und bildet den Mittelpunkt des Chiemgauer Wandergebiets. Almwege und aussichtsreiche Höhenrouten bieten leichtere Ziele, während der Gipfelbereich stellenweise felsig und anspruchsvoll ist."
+  },
+  "karwendel.html": {
+    "page": "Das Karwendel rund um Mittenwald verbindet hochalpine Gipfel mit Ausflugszielen in den Tälern. Die Auswahl reicht von der Westlichen Karwendelspitze bis zum Ferchensee.",
+    "overview": "Das Karwendel begeistert mit schroffen Kalkgipfeln, tief eingeschnittenen Tälern und einer weitgehend ursprünglichen Berglandschaft. Rund um Mittenwald gibt es zugängliche Wanderziele und anspruchsvolle alpine Routen; die Tourenplanung sollte Gelände und Wetter einbeziehen."
+  },
+  "lenggries-region.html": {
+    "page": "Rund um Lenggries finden sich vielseitige Ziele für Wanderungen in den Bayerischen Voralpen. Dazu gehören der Fockenstein und der Blomberg.",
+    "overview": "Rund um Lenggries locken das Brauneck, die Isarauen und zahlreiche Wege in die Voralpen. Von familienfreundlichen Spaziergängen bis zu langen Gipfeltouren gibt es unterschiedliche Möglichkeiten, die Berglandschaft zu erkunden."
+  },
+  "mieminger-kette.html": {
+    "page": "Die Mieminger Kette prägt die Bergwelt südlich von Ehrwald. Zu den hier erfassten Zielen gehören der Seebensee und die Ehrwalder Alm.",
+    "overview": "Die Mieminger Kette erhebt sich südlich von Ehrwald mit markanten Felsgipfeln und eindrucksvollen Blicken auf die Zugspitze. Rund um die Berge gibt es abwechslungsreiche Wege, während die höheren Gipfel anspruchsvolle alpine Unternehmungen sind."
+  },
+  "nationalpark-berchtesgaden.html": {
+    "page": "Der Nationalpark Berchtesgaden schützt eine eindrucksvolle alpine Landschaft. Watzmann Hocheck und Jenner sind zwei der Ziele mit eigener Detailseite.",
+    "overview": "Im einzigen deutschen Alpen-Nationalpark prägen Watzmann, Königssee und weitläufige Schutzgebiete die Landschaft. Das Wegenetz reicht von Uferwegen bis zu langen alpinen Unternehmungen; bitte die Schutzgebietsregeln und aktuelle Bedingungen beachten."
+  },
+  "pidinger-gebiet.html": {
+    "page": "Das Pidinger Gebiet liegt am Nordrand der Berchtesgadener Alpen. Der Hochstaufen ist ein markanter Gipfel dieser Region.",
+    "overview": "Am Rand der Berchtesgadener Alpen bietet das Pidinger Gebiet schöne Aussichten auf das Saalachtal und die umliegenden Gipfel. Der Hochstaufen ist ein bekanntes, forderndes Ziel; kürzere Wege und Talwanderungen ergänzen das Angebot."
+  },
+  "spitzingsee.html": {
+    "page": "Das Spitzingseegebiet ist ein beliebtes Wandergebiet in den Bayerischen Voralpen. Rotwand, Taubenstein und Brecherspitz zählen zu den hier vorgestellten Zielen.",
+    "overview": "Der Spitzingsee ist Ausgangspunkt für Touren zu Rotwand, Taubenstein und weiteren Gipfeln der Schlierseer Berge. Die Höhenlage eröffnet rasch schöne Ausblicke, während steilere Gipfelanstiege Trittsicherheit und gute Kondition erfordern."
+  },
+  "tegernsee-region.html": {
+    "page": "Rund um den Tegernsee liegen zahlreiche bekannte Wanderziele der Bayerischen Voralpen. Die Auswahl umfasst unter anderem Wallberg, Hirschberg und Baumgartenschneid.",
+    "overview": "Die Berge rund um den Tegernsee bieten bekannte Ziele wie Wallberg, Hirschberg und Neureuth. See- und Bergblicke begleiten viele Touren; vom leichten Höhenweg bis zum anspruchsvollen Gipfelanstieg ist für verschiedene Ansprüche etwas dabei."
+  },
+  "wendelsteingebiet.html": {
+    "page": "Das Wendelsteingebiet zwischen Bayrischzell und dem Inntal bietet abwechslungsreiche Wanderziele. Neben dem Wendelstein gehören auch Breitenstein und Seebergkopf zur Auswahl.",
+    "overview": "Rund um den Wendelstein führen Wanderwege durch die abwechslungsreiche Bergwelt zwischen Leitzachtal und Inntal. Der Gipfel ist auch mit Bergbahnen erreichbar; wer zu Fuß unterwegs ist, findet sowohl gemütliche Rundwege als auch längere Anstiege."
+  },
+  "wetterstein.html": {
+    "page": "Rund um Garmisch-Partenkirchen bietet das Wettersteingebirge bekannte Gipfel und Ausflugsziele. Dazu zählen Zugspitze, Kramerspitz und Osterfelderkopf.",
+    "overview": "Im Wettersteingebirge treffen die Zugspitze, das Alpspitzgebiet und das Reintal auf eine hochalpine Kulisse. Neben anspruchsvollen Gipfeln gibt es Wege zu Hütten und Aussichtspunkten; Wetter, Wegsperrungen und alpine Erfahrung sollten stets berücksichtigt werden."
+  },
+  "wilder-kaiser.html": {
+    "page": "Das Kaisergebirge ist für seine markanten Felsgipfel bekannt. Die Pyramidenspitze gehört zu den hier erfassten Zielen und hat eine eigene Detailseite.",
+    "overview": "Die markanten Felswände des Wilden Kaisers prägen eine der eindrucksvollsten Gebirgslandschaften Tirols. In den Tälern und auf den Vorbergen finden sich abwechslungsreiche Wanderwege; die hohen, felsigen Gipfel bleiben anspruchsvollen Bergtouren vorbehalten."
+  }
 }

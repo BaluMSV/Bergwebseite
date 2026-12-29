@@ -1,10 +1,13 @@
 <!doctype html>
+<!-- Erzeugt von scripts/build.py aus data/summits.js. Änderungen hier werden überschrieben. -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Wank (1.780 m) mit dem Zug ab München: Zielbahnhof Garmisch-Partenkirchen, ca. 6,5 km ab Garmisch-Partenkirchen (einfach), Schwierigkeit blau.">
   <meta name="theme-color" content="#f6f5f0">
-  <title>Wank – Gipfel</title>
+  <link rel="canonical" href="https://bahnberge.de/wank.html">
+  <title>Wank (1.780 m): mit dem Zug ab Garmisch-Partenkirchen</title>
   <link rel="stylesheet" href="gipfelseite.css">
   <script defer src="language.js"></script>
 </head>
@@ -15,32 +18,38 @@
     <div class="quadrants">
       <section class="quadrant facts-quadrant" aria-labelledby="facts-title">
         <h2 id="facts-title">Auf einen Blick</h2>
-        <ul class="facts-list" data-facts></ul>
+        <ul class="facts-list">
+          <li><span>Höhe</span><strong>1.780 m</strong></li>
+          <li><span>Weglänge</span><strong>ca. 6,5 km ab Garmisch-Partenkirchen (einfach) · Höhenmeter im Aufstieg: nicht angegeben</strong></li>
+          <li><span>Schwierigkeit</span><strong class="difficulty difficulty-blau">blau</strong></li>
+          <li><span>Zielbahnhof</span><strong>Garmisch-Partenkirchen</strong></li>
+          <li><span>Gebirgsregion</span><strong>Estergebirge</strong></li>
+        </ul>
       </section>
       <section class="quadrant gallery-quadrant" aria-labelledby="gallery-title">
         <h2 id="gallery-title">Impressionen</h2>
-        <div class="slideshow" data-slideshow></div>
+        <div class="slideshow" data-slideshow data-name="Wank" data-images="images/gipfel.svg images/wank.svg images/watzmann-hocheck.svg">
+          <img class="slide-image" src="images/gipfel.svg" alt="Ansicht 1 von 3: Wank">
+        </div>
       </section>
       <section class="quadrant travel-quadrant" aria-labelledby="travel-title">
         <h2 id="travel-title">Anreise</h2>
-        <p data-travel></p>
-        <a class="plan-link" data-plan="anreise" href="planung.html">Anreise planen <span aria-hidden="true">↗</span></a>
+        <p>Zielbahnhof Garmisch-Partenkirchen. Von dort zum Ausgangspunkt in Garmisch; eine Bergbahn ist ebenfalls vorhanden.</p>
+        <p class="travel-duration">Ungefähre Anreisedauer ab München Hauptbahnhof (Orientierungswert): ca. 1 Std. 30 Min.</p>
+        <a class="plan-link" data-plan="anreise" href="planung.html?gipfel=wank&amp;art=anreise">Anreise planen <span aria-hidden="true">↗</span></a>
       </section>
       <section class="quadrant tour-quadrant" aria-labelledby="tour-title">
         <h2 id="tour-title">Tour</h2>
-        <p data-tour>Beispielroute ab Garmisch-Partenkirchen über den Wankweg zum Gipfel.</p>
+        <p>Beispielroute ab Garmisch-Partenkirchen über den Wankweg zum Gipfel.</p>
         <a class="plan-link" data-tour-details href="https://www.outdooractive.com/de/route/wanderung/zugspitzregion/auf-den-wank/124324544/" target="_blank" rel="noopener noreferrer">Details <span aria-hidden="true">↗</span></a> <a class="plan-link" data-plan="tour" href="planung.html?gipfel=wank&amp;art=tour">Tour planen <span aria-hidden="true">↗</span></a>
       </section>
     </div>
     <p class="sample-note">Entfernungen und Tourangaben sind beispielhafte Orientierungswerte. Bitte Route, Bedingungen und aktuelle Hinweise vor einer Tour selbst prüfen.</p>
-    <!-- internal-links:start -->
     <nav class="summit-links" aria-label="Weitere Seiten">
       <p><span>Zielbahnhof:</span> <a href="garmisch.html">Garmisch-Partenkirchen</a></p>
       <p><span>Wanderregion:</span> <a href="estergebirge.html">Estergebirge</a></p>
     </nav>
-    <!-- internal-links:end -->
   </main>
-  <script src="data/Touren-links.js"></script>
-  <script src="data/gipfelseite.js"></script>
+  <script src="gipfelseite.js"></script>
 </body>
 </html>

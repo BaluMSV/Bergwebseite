@@ -49,168 +49,20 @@
       <p class="journey-note">Start, Ziel, Datum und Abfahrtszeit werden an die Fahrplanauskunft auf bahn.de übergeben. Die Bahnhofsnamen müssen einem hinterlegten Bahnhof entsprechen. Die DB-Suche öffnet sich in einem neuen Tab.</p>
     </section>
   </main>
+  <script src="data/summits.js"></script>
+  <script src="data/Zielbahnhöfe.js"></script>
   <script>
     const parameters = new URLSearchParams(window.location.search);
     const type = parameters.get("art");
-    const names = {
-      wank: "Wank",
-      "watzmann-hocheck": "Watzmann Hocheck",
-      nebelhorn: "Nebelhorn",
-      wallberg: "Wallberg",
-      kampenwand: "Kampenwand",
-      "westliche-karwendelspitze": "Westliche Karwendelspitze",
-      zugspitze: "Zugspitze",
-      herzogstand: "Herzogstand",
-      wendelstein: "Wendelstein",
-      brecherspitz: "Brecherspitz",
-      jochberg: "Jochberg",
-      seebensee: "Seebensee",
-      brandnerschrofen: "Brandnerschrofen",
-      laber: "Laber",
-      hoernle: "Hörnle",
-      hochstaufen: "Hochstaufen",
-      jenner: "Jenner",
-      baumgartenschneid: "Baumgartenschneid",
-      brauneck: "Brauneck",
-      taubenstein: "Taubenstein",
-      daniel: "Daniel",
-      pyramidenspitze: "Pyramidenspitze",
-      "berchtesgadener-hochthron": "Berchtesgadener Hochthron",
-      kehlstein: "Kehlstein",
-      gindelalmschneid: "Gindelalmschneid",
-      fockenstein: "Fockenstein",
-      benediktenwand: "Benediktenwand",
-      blomberg: "Blomberg",
-      heimgarten: "Heimgarten",
-      hirschberg: "Hirschberg",
-      krottenkopf: "Krottenkopf",
-      "hoher-fricken": "Hoher Fricken",
-      kramerspitz: "Kramerspitz",
-      eckbauer: "Eckbauer",
-      osterfelderkopf: "Osterfelderkopf",
-      "hohe-kiste": "Hohe Kiste",
-      breitenstein: "Breitenstein",
-      rosskopf: "Roßkopf",
-      rotwand: "Rotwand",
-      leutaschklamm: "Leutaschklamm",
-      "hoher-kranzberg": "Hoher Kranzberg",
-      neureuth: "Neureuth",
-      riederstein: "Riederstein",
-      hoellentalangerhuette: "Höllentalangerhütte",
-      blaueishuette: "Blaueishütte",
-      kreuzjoch: "Kreuzjoch",
-      ferchensee: "Ferchensee",
-      seebergkopf: "Seebergkopf",
-      hochfelln: "Hochfelln",
-      "ehrwalder-alm": "Ehrwalder Alm",
-      wettersteinalm: "Wettersteinalm",
-      dammkarhuette: "Dammkarhütte"
-    };
-    const dbStations = {
-      garmischPartenkirchen: { name: "Garmisch-Partenkirchen", id: "8002187" },
-      berchtesgaden: { name: "Berchtesgaden Hbf", id: "8000885" },
-      oberstdorf: { name: "Oberstdorf", id: "8004585" },
-      tegernsee: { name: "Tegernsee", id: "8007632" },
-      aschau: { name: "Aschau(Chiemgau)", id: "8000621" },
-      mittenwald: { name: "Mittenwald", id: "8004043" },
-      kochel: { name: "Kochel", id: "8003355" },
-      bayrischzell: { name: "Bayrischzell", id: "8000834" },
-      fischhausenNeuhaus: { name: "Fischhausen-Neuhaus", id: "8001998" },
-      kufstein: { name: "Kufstein", id: "8100001" },
-      ehrwald: { name: "Ehrwald-Zugspitzbahn", id: "8100089" },
-      fuessen: { name: "Füssen", id: "8002156" },
-      oberammergau: { name: "Oberammergau", id: "8004503" },
-      badKohlgrub: { name: "Bad Kohlgrub", id: "8000716" },
-      ruhpolding: { name: "Ruhpolding", id: "8005222" },
-      badReichenhall: { name: "Bad Reichenhall", id: "8000737" },
-      lenggries: { name: "Lenggries", id: "8003643" },
-      schliersee: { name: "Schliersee", id: "8005367" },
-      gmund: { name: "Gmund(Tegernsee)", id: "8007631" },
-      benediktbeuern: { name: "Benediktbeuern", id: "8000869" },
-      badToelz: { name: "Bad Tölz", id: "8000758" },
-      ohlstadt: { name: "Ohlstadt", id: "8004662" },
-      eschenlohe: { name: "Eschenlohe", id: "8001880" },
-      farchant: { name: "Farchant", id: "8001961" },
-      oberau: { name: "Oberau", id: "8004506" },
-      fischbachau: { name: "Fischbachau", id: "8001992" },
-      laehn: { name: "Lähn", id: "8100553" },
-      salzburg: { name: "Salzburg Hbf", id: "8100002" },
-      muenchenHbf: { name: "München Hbf", id: "8000261" },
-      muenchenOst: { name: "München Ost", id: "8000262" },
-      muenchenPasing: { name: "München-Pasing", id: "8004158" },
-      donnersbergerbruecke: { name: "München Donnersbergerbrücke", id: "8004128" },
-      harras: { name: "München Harras", id: "8004130" }
-    };
-    const stations = {
-      wank: dbStations.garmischPartenkirchen,
-      "watzmann-hocheck": dbStations.berchtesgaden,
-      nebelhorn: dbStations.oberstdorf,
-      wallberg: dbStations.tegernsee,
-      kampenwand: dbStations.aschau,
-      "westliche-karwendelspitze": dbStations.mittenwald,
-      zugspitze: dbStations.garmischPartenkirchen,
-      herzogstand: dbStations.kochel,
-      wendelstein: dbStations.bayrischzell,
-      brecherspitz: dbStations.fischhausenNeuhaus,
-      jochberg: dbStations.kochel,
-      seebensee: dbStations.ehrwald,
-      brandnerschrofen: dbStations.fuessen,
-      laber: dbStations.oberammergau,
-      hoernle: dbStations.badKohlgrub,
-      hochstaufen: dbStations.badReichenhall,
-      jenner: dbStations.berchtesgaden,
-      baumgartenschneid: dbStations.tegernsee,
-      brauneck: dbStations.lenggries,
-      taubenstein: dbStations.fischhausenNeuhaus,
-      daniel: dbStations.laehn,
-      pyramidenspitze: dbStations.kufstein,
-      "berchtesgadener-hochthron": dbStations.salzburg,
-      kehlstein: dbStations.berchtesgaden,
-      gindelalmschneid: dbStations.schliersee,
-      fockenstein: dbStations.gmund,
-      benediktenwand: dbStations.benediktbeuern,
-      blomberg: dbStations.badToelz,
-      heimgarten: dbStations.ohlstadt,
-      hirschberg: dbStations.tegernsee,
-      krottenkopf: dbStations.eschenlohe,
-      "hoher-fricken": dbStations.farchant,
-      kramerspitz: dbStations.garmischPartenkirchen,
-      eckbauer: dbStations.garmischPartenkirchen,
-      osterfelderkopf: dbStations.garmischPartenkirchen,
-      "hohe-kiste": dbStations.eschenlohe,
-      breitenstein: dbStations.fischbachau,
-      rosskopf: dbStations.fischhausenNeuhaus,
-      rotwand: dbStations.fischhausenNeuhaus,
-      leutaschklamm: dbStations.mittenwald,
-      "hoher-kranzberg": dbStations.mittenwald,
-      neureuth: dbStations.tegernsee,
-      riederstein: dbStations.tegernsee,
-      hoellentalangerhuette: dbStations.garmischPartenkirchen,
-      blaueishuette: dbStations.berchtesgaden,
-      kreuzjoch: dbStations.garmischPartenkirchen,
-      ferchensee: dbStations.mittenwald,
-      seebergkopf: dbStations.bayrischzell,
-      hochfelln: dbStations.ruhpolding,
-      "ehrwalder-alm": dbStations.ehrwald,
-      wettersteinalm: dbStations.garmischPartenkirchen,
-      dammkarhuette: dbStations.mittenwald
-    };
-    const departureStations = {
-      Hauptbahnhof: dbStations.muenchenHbf,
-      Ostbahnhof: dbStations.muenchenOst,
-      Pasing: dbStations.muenchenPasing,
-      Donnersbergerbrücke: dbStations.donnersbergerbruecke,
-      Harras: dbStations.harras
-    };
-    const stationsByName = new Map(
-      Object.values(dbStations).map(station => [station.name.toLocaleLowerCase("de"), station])
-    );
-    stationsByName.set("aschau im chiemgau", dbStations.aschau);
-    stationsByName.set("berchtesgaden", dbStations.berchtesgaden);
-    stationsByName.set("kochel am see", dbStations.kochel);
-    stationsByName.set("gmund", dbStations.gmund);
+    const { summits, points, otherStations, departureStations } = window.BahnbergeData;
+    const stations = [...points, ...otherStations].filter(station => station.db);
+    const stationsByName = new Map();
+    [...Object.values(departureStations), ...stations.map(station => station.db)]
+      .forEach(db => stationsByName.set(db.name.toLocaleLowerCase("de"), db));
+    stations.forEach(station => stationsByName.set(station.name.toLocaleLowerCase("de"), station.db));
     const summitId = parameters.get("gipfel");
-    const summit = names[summitId];
+    const summitData = summits.find(entry => entry.page === `${summitId}.html`);
+    const summit = summitData?.name;
     if (summit && (type === "anreise" || type === "tour")) {
       const activity = type === "anreise" ? "Anreise" : "Tour";
       document.title = `${activity} planen – ${summit}`;
@@ -233,7 +85,7 @@
         }
 
         const origin = departureStations[selectedStation];
-        const destination = stations[summitId];
+        const destination = stationsByName.get(summitData.station.toLocaleLowerCase("de"));
         const journeyPlanner = document.querySelector("#journey-planner");
         const [outboundForm, returnForm] = journeyPlanner.querySelectorAll("[data-journey-form]");
         outboundForm.elements.origin.value = origin.name;

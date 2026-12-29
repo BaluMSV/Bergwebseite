@@ -35,33 +35,14 @@
       </form>
     </section>
   </main>
+  <script src="data/summits.js"></script>
   <script>
-    const summitNames = {
-      wank: "Wank",
-      "watzmann-hocheck": "Watzmann Hocheck",
-      nebelhorn: "Nebelhorn",
-      wallberg: "Wallberg",
-      kampenwand: "Kampenwand",
-      "westliche-karwendelspitze": "Westliche Karwendelspitze",
-      zugspitze: "Zugspitze",
-      herzogstand: "Herzogstand",
-      wendelstein: "Wendelstein",
-      brecherspitz: "Brecherspitz",
-      jochberg: "Jochberg",
-      seebensee: "Seebensee",
-      brandnerschrofen: "Brandnerschrofen",
-      laber: "Laber",
-      hoernle: "Hörnle",
-      hochstaufen: "Hochstaufen",
-      jenner: "Jenner",
-      baumgartenschneid: "Baumgartenschneid"
-    };
     const summitId = new URLSearchParams(window.location.search).get("gipfel");
-    const summitName = summitNames[summitId];
-    if (summitName) {
+    const summit = window.BahnbergeData.summits.find(entry => entry.page === `${summitId}.html`);
+    if (summit) {
       const summitLink = document.querySelector("[data-summit-link]");
-      summitLink.href = `${encodeURIComponent(summitId)}.html`;
-      summitLink.textContent = `← Zurück zum Gipfel: ${summitName}`;
+      summitLink.href = summit.page;
+      summitLink.textContent = `← Zurück zum Gipfel: ${summit.name}`;
     }
   </script>
 </body>

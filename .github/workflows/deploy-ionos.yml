@@ -20,17 +20,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
-      - name: Generate region page content
-        run: python3 scripts/generate_region_content.py
-
-      - name: Generate summit page content
-        run: python3 scripts/generate_summit_content.py
-
-      - name: Generate internal links
-        run: python3 scripts/generate_links.py
-
-      - name: Generate sitemap
-        run: python3 scripts/generate_sitemap.py
+      - name: Build pages from data
+        run: python3 scripts/build.py
 
       - name: Remove files that must not be published
         run: rm -rf scripts README.md images/Piktogramm.pptx Bahn.jpg

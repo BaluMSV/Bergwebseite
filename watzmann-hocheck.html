@@ -1,10 +1,13 @@
 <!doctype html>
+<!-- Erzeugt von scripts/build.py aus data/summits.js. Änderungen hier werden überschrieben. -->
 <html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Watzmann Hocheck (2.651 m) mit dem Zug ab München: Zielbahnhof Berchtesgaden, ca. 21 km ab Wimbachbrücke (Hin- und Rückweg), Schwierigkeit schwarz.">
   <meta name="theme-color" content="#f6f5f0">
-  <title>Watzmann Hocheck – Gipfel</title>
+  <link rel="canonical" href="https://bahnberge.de/watzmann-hocheck.html">
+  <title>Watzmann Hocheck (2.651 m): mit dem Zug ab Berchtesgaden</title>
   <link rel="stylesheet" href="gipfelseite.css">
   <script defer src="language.js"></script>
 </head>
@@ -15,32 +18,38 @@
     <div class="quadrants">
       <section class="quadrant facts-quadrant" aria-labelledby="facts-title">
         <h2 id="facts-title">Auf einen Blick</h2>
-        <ul class="facts-list" data-facts></ul>
+        <ul class="facts-list">
+          <li><span>Höhe</span><strong>2.651 m</strong></li>
+          <li><span>Weglänge</span><strong>ca. 21 km ab Wimbachbrücke (Hin- und Rückweg) · Höhenmeter im Aufstieg: nicht angegeben</strong></li>
+          <li><span>Schwierigkeit</span><strong class="difficulty difficulty-schwarz">schwarz</strong></li>
+          <li><span>Zielbahnhof</span><strong>Berchtesgaden</strong></li>
+          <li><span>Gebirgsregion</span><strong>Berchtesgadener Alpen</strong></li>
+        </ul>
       </section>
       <section class="quadrant gallery-quadrant" aria-labelledby="gallery-title">
         <h2 id="gallery-title">Impressionen</h2>
-        <div class="slideshow" data-slideshow></div>
+        <div class="slideshow" data-slideshow data-name="Watzmann Hocheck" data-images="images/watzmann-hocheck.svg images/gipfel.svg images/wank.svg">
+          <img class="slide-image" src="images/watzmann-hocheck.svg" alt="Ansicht 1 von 3: Watzmann Hocheck">
+        </div>
       </section>
       <section class="quadrant travel-quadrant" aria-labelledby="travel-title">
         <h2 id="travel-title">Anreise</h2>
-        <p data-travel></p>
-        <a class="plan-link" data-plan="anreise" href="planung.html">Anreise planen <span aria-hidden="true">↗</span></a>
+        <p>Zielbahnhof Berchtesgaden; von dort weiter mit dem Bus zum Ausgangspunkt an der Wimbachbrücke.</p>
+        <p class="travel-duration">Ungefähre Anreisedauer ab München Hauptbahnhof (Orientierungswert): ca. 2 Std. 30 Min.</p>
+        <a class="plan-link" data-plan="anreise" href="planung.html?gipfel=watzmann-hocheck&amp;art=anreise">Anreise planen <span aria-hidden="true">↗</span></a>
       </section>
       <section class="quadrant tour-quadrant" aria-labelledby="tour-title">
         <h2 id="tour-title">Tour</h2>
-        <p data-tour>Lange, hochalpine Tour über das Watzmannhaus zum Hocheck. Nur für sehr erfahrene, trittsichere Bergsteiger.</p>
+        <p>Lange, hochalpine Tour über das Watzmannhaus zum Hocheck. Nur für sehr erfahrene, trittsichere Bergsteiger.</p>
         <a class="plan-link" data-tour-details href="https://www.outdooractive.com/de/route/bergtour/berchtesgadener-alpen/watzmann-hocheck/40854254/" target="_blank" rel="noopener noreferrer">Details <span aria-hidden="true">↗</span></a> <a class="plan-link" data-plan="tour" href="planung.html?gipfel=watzmann-hocheck&amp;art=tour">Tour planen <span aria-hidden="true">↗</span></a>
       </section>
     </div>
     <p class="sample-note">Entfernungen und Tourangaben sind beispielhafte Orientierungswerte. Bitte Route, Bedingungen und aktuelle Hinweise vor einer Tour selbst prüfen.</p>
-    <!-- internal-links:start -->
     <nav class="summit-links" aria-label="Weitere Seiten">
       <p><span>Zielbahnhof:</span> <a href="berchtesgaden.html">Berchtesgaden</a></p>
       <p><span>Wanderregion:</span> <a href="nationalpark-berchtesgaden.html">Nationalpark Berchtesgaden</a></p>
     </nav>
-    <!-- internal-links:end -->
   </main>
-  <script src="data/Touren-links.js"></script>
-  <script src="data/gipfelseite.js"></script>
+  <script src="gipfelseite.js"></script>
 </body>
 </html>

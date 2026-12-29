@@ -5,57 +5,51 @@ als HTML-, CSS- und JavaScript-Dateien im Projektstamm.
 Das mehrgrößige `favicon.ico` im Projektstamm wird von Browsern automatisch
 als Website-Symbol verwendet.
 
-## Regionsseiten
+## Inhalte pflegen
 
-Die kurzen Regionsbeschreibungen stehen zentral in
-`data/regionDescriptions.json`. Die Gipfellisten werden aus den Einträgen in
-`data/summits.js` und den Regionszuordnungen in `data/mountainRegions.js`
-erzeugt. Zum Aktualisieren der HTML-Seiten:
+Jede Angabe steht nur an einer Stelle. Nach jeder Änderung genügt ein Befehl:
 
 ```sh
-python scripts/generate_region_content.py
+python scripts/build.py
 ```
 
-Das Skript schreibt Beschreibung und Gipfellinks direkt in die HTML-Dateien.
-Der IONOS-Workflow führt es vor dem Upload automatisch aus. Mit
-`python scripts/generate_region_content.py --check` lässt sich prüfen, ob alle
-Regionsseiten aktuell sind.
+Mit `python scripts/build.py --check` lässt sich prüfen, ob alles aktuell ist.
+Die Tests laufen mit `python -m unittest discover -s scripts`. Der
+IONOS-Workflow führt den Build vor jedem Upload aus. Bei fehlenden oder
+unbekannten Angaben, etwa einem falsch geschriebenen Bahnhof, bricht er mit
+einer Fehlermeldung ab und lädt nichts hoch.
 
-## Gipfelseiten
+| Was | Wo |
+| --- | --- |
+| Gipfel: Name, Höhe, Tour, Bahnhof, Wanderregion, Tourenlink usw. | `data/summits.js` |
+| Bahnhöfe inklusive DB-Angaben für die Planung | `data/Zielbahnhöfe.js` |
+| Wanderregionen, Kartenflächen, Fahrzeiten | `data/mountainRegions.js` |
+| Regionstexte (`page`: Regionsseite, `overview`: Übersicht) | `data/regionDescriptions.json` |
+| Bahnlinien und Wanderungen | `data/Bahnlinien.js`, `data/hikes.js` |
 
-Die Tourenbeschreibungen werden im Feld `tour` des jeweiligen Gipfels in
-`data/gipfelseite.js` gepflegt, die externen Tourenlinks in
-`data/Touren-links.js`. Nach einer Änderung aktualisiert folgender Befehl
-Beschreibungen und Links direkt in den HTML-Seiten:
+Der Build erzeugt daraus:
 
-```sh
-python scripts/generate_summit_content.py
-```
+- **Gipfelseiten** vollständig. Für einen neuen Gipfel reicht ein Eintrag in
+  `data/summits.js`; die Seite, Links, Planung und Sitemap entstehen
+  automatisch. Änderungen direkt an diesen HTML-Dateien werden überschrieben.
+- die Gipfellisten der **Regionsseiten** und die Linklisten der
+  **Bahnhofsseiten** (Blöcke zwischen `region-content`- bzw.
+  `internal-links`-Markierungen)
+- die Übersichten `wanderregionen.html` und `bahnlinien.html`
+- Titel, Beschreibung und Canonical sowie `sitemap.xml`
 
-Der IONOS-Workflow führt das Skript vor dem Upload automatisch aus. Mit
-`python scripts/generate_summit_content.py --check` lässt sich prüfen, ob die
-HTML-Seiten aktuell sind. Änderungen direkt an den generierten Texten und
-Tourenlinks im HTML werden beim Generieren überschrieben.
-
-Die Gipfelhöhe steht im Feld `elevation`. Weglänge und Höhenmeter im Aufstieg
-stehen gemeinsam im Textfeld `distance` in `data/gipfelseite.js`, zum Beispiel
-`distance: "ca. 7 km · 850 hm im Aufstieg",`. Nicht bekannte Höhenmeter sind
-als „nicht angegeben“ gekennzeichnet. Der Wert muss zur beschriebenen Tour
-passen; er lässt sich nicht allein aus der Gipfelhöhe ableiten.
-
-## Interne Links
-
-`scripts/generate_links.py` schreibt Links direkt ins HTML: Gipfelseiten
-verlinken ihren Bahnhof und ihre Wanderregion; Bahnhofsseiten listen die
-Gipfel, Regionen und Wanderungen von Bahnhof zu Bahnhof auf. Die Blöcke zwischen
-`internal-links:start` und `internal-links:end` werden überschrieben. Der
-IONOS-Workflow führt das Skript vor dem Upload aus; mit
-`python scripts/generate_links.py --check` lässt sich der Stand prüfen.
+Neue Regions- oder Bahnhofsseiten werden als HTML-Datei angelegt (eine
+bestehende als Vorlage kopieren); der Build ergänzt ihre Listen und Metadaten.
+Die übrigen Seiten brauchen eine eigene `<meta name="description">`.
 
 Unfertige Seiten und Hilfsseiten tragen
 `<meta name="robots" content="noindex">` und fehlen dadurch in der Sitemap.
-Sobald eine Seite fertig ist, genügt es, diese Zeile zu entfernen und
-`generate_links.py` erneut auszuführen.
+Sobald eine Seite fertig ist, diese Zeile entfernen und den Build ausführen.
+
+Die Weglänge und die Höhenmeter stehen gemeinsam im Feld `distance`, zum
+Beispiel `"ca. 7 km · 850 hm im Aufstieg"`. Nicht bekannte Höhenmeter sind als
+„nicht angegeben“ gekennzeichnet. Die Reihenfolge in `data/summits.js`
+bestimmt die „Tour der Woche“.
 
 ## Leaflet-Karten
 
@@ -66,8 +60,8 @@ OpenStreetMap-Attribution wird auf den Karten angezeigt.
 
 ## Sprachen
 
-Deutsch ist die führende Sprache. Die deutschen HTML-Seiten bleiben die
-inhaltliche Quelle; die lokal gepflegten Übersetzungen für Englisch und
+Deutsch ist die führende Sprache. Die deutschen Texte in den HTML-Seiten und in
+`data/` bleiben die inhaltliche Quelle; die lokal gepflegten Übersetzungen für Englisch und
 Spanisch stehen zentral in `language.js` im Objekt `translations`. Es wird
 kein Übersetzungsdienst eingebunden und kein Seitentext zu einem solchen
 Dienst übertragen.
@@ -119,11 +113,9 @@ Vergleiche in jedem Fall den ausgegebenen Fingerprint mit einer offiziellen
 IONOS-Angabe, bevor du ihn als `SFTP_KNOWN_HOSTS` speicherst.
 Der Workflow löscht keine Dateien auf dem Webspace. Du kannst ihn zum ersten
 Mal unter **Actions > Deploy to IONOS > Run workflow** manuell starten und das
-Ergebnis dort prüfen. Vor jedem Upload erzeugt
-`scripts/generate_sitemap.py` eine neue `sitemap.xml` aus allen HTML-Seiten im
-Projektstamm ohne `noindex`. Die Sitemap verwendet
-`https://bahnberge.de` als Hauptdomain und wird zusammen mit den übrigen
-Website-Dateien hochgeladen.
+Ergebnis dort prüfen. Vor jedem Upload erzeugt `scripts/build.py` die Seiten
+und die `sitemap.xml` neu. Die Sitemap verwendet `https://bahnberge.de` als
+Hauptdomain und wird zusammen mit den übrigen Website-Dateien hochgeladen.
 
 `.htaccess` zeigt bei unbekannten Adressen `404.html` an und komprimiert CSS,
 JavaScript, SVG, XML und das Favicon, sofern der Webserver `mod_deflate`
@@ -178,5 +170,4 @@ Ohne Angabe oder bei `false` bleibt die bisherige Berechnung unverändert.
 
 Die Schaltfläche **Details** führt direkt zur externen Tour und öffnet sie in
 einem neuen Tab. **Tour planen** führt separat zur internen Tourplanung. Die
-externen URLs werden zentral in `data/Touren-links.js` gepflegt und durch den
-oben beschriebenen Generator in die Gipfelseiten übernommen.
+externe URL steht beim jeweiligen Gipfel im Feld `tourLink`.

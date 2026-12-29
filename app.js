@@ -2,7 +2,8 @@
   "use strict";
 
   // Kartendaten liegen getrennt in data/, damit Einträge leichter gepflegt werden können.
-  const { points, summits, lines, hikes, mountainRegions, summitRegionAssignments } = window.BahnbergeData;
+  const { points, summits, lines, hikes, mountainRegions } = window.BahnbergeData;
+  const summitRegionAssignments = Object.fromEntries(summits.map(summit => [summit.page, summit.region]));
 
   const intermediateStops = [];
   const seenStopCoordinates = new Set();
