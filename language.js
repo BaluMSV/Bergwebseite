@@ -82,8 +82,8 @@
       es: "Esta dirección no existe. Puede que la página se haya movido o que la dirección tenga un error."
     },
     "Wanderregionen entdecken →": { en: "Discover hiking regions →", es: "Descubre las regiones de senderismo →" },
-    "Zielbahnhof:": { en: "Destination station:", es: "Estación de destino:" },
-    "Wanderregion:": { en: "Hiking region:", es: "Región de senderismo:" },
+    "Zielbahnhof": { en: "Destination station", es: "Estación de destino" },
+    "Wanderregion": { en: "Hiking region", es: "Región de senderismo" },
     "Weitere Seiten": { en: "Related pages", es: "Páginas relacionadas" },
     "Gipfel ab diesem Bahnhof": { en: "Peaks from this station", es: "Cumbres desde esta estación" },
     "Wanderregionen an dieser Bahnlinie": {

@@ -261,25 +261,19 @@ def render_summit_page(summit, data, station, region_page, trail):
     page_id = summit["page"].removesuffix(".html")
     plan = f"planung.html?gipfel={page_id}&art="
     images = data["slideshows"][summit["gallery"]]
+    station_value = link(station["page"], station_name) if station.get("page") else text(station_name)
     facts = (
-        ("Höhe", summit["elevation"], ""),
-        ("Weglänge", summit["distance"].removesuffix(UNKNOWN_ELEVATION_GAIN), ""),
-        ("Schwierigkeit", summit["difficulty"], f' class="difficulty difficulty-{summit["difficulty"]}"'),
-        ("Zielbahnhof", station_name, ""),
-        ("Gebirgsregion", summit["mountainRange"], ""),
+        ("Höhe", text(summit["elevation"]), ""),
+        ("Weglänge", text(summit["distance"].removesuffix(UNKNOWN_ELEVATION_GAIN)), ""),
+        ("Schwierigkeit", text(summit["difficulty"]), f' class="difficulty difficulty-{summit["difficulty"]}"'),
+        ("Zielbahnhof", station_value, ""),
+        ("Wanderregion", link(region_page, summit["region"]), ""),
     )
     fact_items = "\n".join(
-        f"          <li><span>{label}</span><strong{css}>{text(value)}</strong></li>"
+        f"          <li><span>{label}</span><strong{css}>{value}</strong></li>"
         for label, value, css in facts
     )
-    links = []
-    if station.get("page"):
-        links.append(f"      <p><span>Zielbahnhof:</span> {link(station['page'], station_name)}</p>")
-    links.append(f"      <p><span>Wanderregion:</span> {link(region_page, summit['region'])}</p>")
     nearby = " · ".join(link(other["page"], other["name"]) for other in nearby_summits(summit, data["summits"]))
-    if nearby:
-        links.append(f'      <p class="summit-nearby"><span>Weitere Ziele in der Nähe:</span> {nearby}</p>')
-    related = "\n".join(links)
     crumbs = "\n".join(f"    {line}" for line in breadcrumbs(trail))
     travel_time = data["travel_times"][summit["mountainRange"]]
 
@@ -325,7 +319,7 @@ def render_summit_page(summit, data, station, region_page, trail):
     </div>
     <p class="sample-note">Entfernungen und Tourangaben sind beispielhafte Orientierungswerte. Bitte Route, Bedingungen und aktuelle Hinweise vor einer Tour selbst prüfen.</p>
     <nav class="summit-links" aria-label="Weitere Seiten">
-{related}
+      <p><span>Weitere Ziele in der Nähe:</span> {nearby}</p>
     </nav>
   </main>
   <script src="gipfelseite.js"></script>
@@ -537,7 +531,7 @@ def build(data, sources):
         pages["bahnlinien.html"], overview_lines(data), "bahnlinien.html"
     )
     pages["index.html"] = replace_block(
-        pages["index.html"], "home-links", home_links(data), '<section class="info-section"', "index.html"
+        pages["index.html"], "home-links", home_links(data), "</main>", "index.html"
     )
 
     titles = {}

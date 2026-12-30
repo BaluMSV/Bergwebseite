@@ -292,6 +292,8 @@ main {
 
 .home-links {
   margin-top: 44px;
+  padding-top: 24px;
+  border-top: 1px solid #e3e2d9;
 }
 
 .home-links h2 {
@@ -302,12 +304,18 @@ main {
 
 .home-links ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* Auch auf schmalen Bildschirmen mindestens zwei Spalten */
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, calc(50% - 9px)), 1fr));
   gap: 9px 18px;
   margin: 0 0 28px;
   padding: 0;
   list-style: none;
   font-size: 13px;
+}
+
+.home-links li {
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .home-links ul:last-child {

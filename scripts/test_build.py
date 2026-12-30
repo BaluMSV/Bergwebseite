@@ -111,7 +111,7 @@ class SiteTests(unittest.TestCase):
         )
         self.assertFalse([name for name, page in pages.items() if 'href="index.html"' in page])
         self.assertEqual(build(data, pages), pages)
-    def test_home_lists_all_regions_and_only_featured_summits_below_map(self):
+    def test_home_lists_all_regions_and_only_featured_summits_below_text(self):
         data = load_data()
         for summit in data["summits"]:
             summit["featured"] = summit["page"] == "wank.html"
@@ -122,7 +122,15 @@ class SiteTests(unittest.TestCase):
             set(re.findall(r'href="([^"]+)"', block)),
             {"wank.html", *(region["page"] for region in data["regions"])},
         )
-        self.assertLess(home.index('id="map"'), home.index("<!-- home-links:start -->"))
+        self.assertLess(home.index('class="info-section"'), home.index("<!-- home-links:start -->"))
+
+    def test_summit_facts_link_station_page_and_hiking_region_once(self):
+        pages = build(load_data(), read_sources())
+        wallberg = pages["wallberg.html"]
+        self.assertIn('<span>Zielbahnhof</span><strong><a href="tegernsee.html">Tegernsee</a></strong>', wallberg)
+        self.assertIn('<span>Wanderregion</span><strong><a href="tegernsee-region.html">Tegernsee</a></strong>', wallberg)
+        self.assertEqual(wallberg.count('href="tegernsee.html"'), 1)
+        self.assertIn("<span>Zielbahnhof</span><strong>Benediktbeuern</strong>", pages["benediktenwand.html"])
 
     def test_open_graph_uses_escaped_title_and_page_address(self):
         data = load_data()
