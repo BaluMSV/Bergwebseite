@@ -1,6 +1,7 @@
 window.BahnbergeData = window.BahnbergeData || {};
 // Alle Angaben zu einem Gipfel stehen nur hier. Nach Änderungen: python scripts/build.py
 // "station" muss ein Name aus data/Zielbahnhöfe.js sein, "region" ein Name aus data/mountainRegions.js.
+// "featured: true" verlinkt den Gipfel auf der Startseite.
 window.BahnbergeData.slideshowImages = {
   "alpine": ["images/gipfel.svg", "images/wank.svg", "images/watzmann-hocheck.svg"],
   "allgaeu": ["images/wank.svg", "images/gipfel.svg", "images/watzmann-hocheck.svg"],
@@ -23,6 +24,7 @@ window.BahnbergeData.mountainRangeTravelTimes = {
 window.BahnbergeData.summits = [
     {
       name: "Wank",
+      featured: true,
       elevation: "1.780 m",
       color: "#2878b9",
       image: "images/wank.svg",
@@ -76,6 +78,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Wallberg",
+      featured: true,
       elevation: "1.722 m",
       color: "#2878b9",
       coordinates: [47.6658847, 11.7967506],
@@ -93,6 +96,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Kampenwand",
+      featured: true,
       elevation: "1.668 m",
       color: "#c7473d",
       coordinates: [47.7554719, 12.3640126],
@@ -127,6 +131,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Zugspitze",
+      featured: true,
       elevation: "2.962 m",
       color: "#20231f",
       coordinates: [47.4212150, 10.9862970],
@@ -144,6 +149,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Herzogstand",
+      featured: true,
       elevation: "1.731 m",
       color: "#2878b9",
       coordinates: [47.6134565, 11.3084925],
@@ -161,6 +167,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Wendelstein",
+      featured: true,
       elevation: "1.838 m",
       color: "#c7473d",
       coordinates: [47.7034761, 12.0120518],
@@ -195,6 +202,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Jochberg",
+      featured: true,
       elevation: "1.565 m",
       color: "#2878b9",
       coordinates: [47.6259390, 11.3718596],
@@ -331,6 +339,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Jenner",
+      featured: true,
       elevation: "1.874 m",
       color: "#2878b9",
       coordinates: [47.5756849, 13.0203822],
@@ -365,6 +374,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Brauneck",
+      featured: true,
       elevation: "1.555 m",
       color: "#2878b9",
       coordinates: [47.6641902, 11.5247915],
@@ -722,6 +732,7 @@ window.BahnbergeData.summits = [
     },
     {
       name: "Rotwand",
+      featured: true,
       elevation: "1.884 m",
       color: "#c7473d",
       coordinates: [47.6502104, 11.9344203],

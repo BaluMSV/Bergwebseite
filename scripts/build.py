@@ -6,8 +6,11 @@
 Bei fehlerhaften Daten bricht der Lauf ab, ohne Dateien zu ändern.
 """
 import argparse
+import datetime
+import hashlib
 import html
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -17,12 +20,17 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://bahnberge.de"
+SITE_NAME = "Bahnberge.de"
 SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9"
+# Merkt sich je Seite Inhaltsstand und Änderungsdatum für die Sitemap
+LASTMOD_FILE = "scripts/lastmod.json"
 SUMMIT_FIELDS = (
     "name", "page", "elevation", "station", "region", "mountainRange",
-    "difficulty", "distance", "travel", "tour", "tourLink", "gallery",
+    "difficulty", "distance", "travel", "tour", "tourLink", "gallery", "coordinates",
 )
 DIFFICULTIES = ("blau", "rot", "schwarz")
+UNKNOWN_ELEVATION_GAIN = " · Höhenmeter im Aufstieg: nicht angegeben"
+NEARBY_COUNT = 3
 
 JS_TOKEN = re.compile(
     r'("(?:[^"\\]|\\.)*")|//[^\n]*|/\*.*?\*/|([A-Za-z_]\w*)(?=\s*:)', re.DOTALL
@@ -30,11 +38,11 @@ JS_TOKEN = re.compile(
 TRAILING_COMMA = re.compile(r'("(?:[^"\\]|\\.)*")|,(?=\s*[\]}])')
 NOINDEX = re.compile(r'<meta\s+name="robots"\s+content="[^"]*noindex')
 TITLE = re.compile(r"<title>(.*?)</title>", re.DOTALL)
-DESCRIPTION = re.compile(r'<meta name="description" content="[^"]*">')
+DESCRIPTION = re.compile(r'<meta name="description" content="([^"]*)">')
 CANONICAL = re.compile(r'<link rel="canonical" href="[^"]*">')
 VIEWPORT = re.compile(r'([ \t]*)<meta name="viewport"[^>]*>\n')
 OVERVIEW_LIST = re.compile(r'(<ol class="region-list[^"]*"[^>]*>).*?</ol>', re.DOTALL)
-BACK_TO_MAP = '<a href="index.html">← Zurück zur Karte</a>'
+BACK_TO_MAP = '<a href="./">← Zurück zur Karte</a>'
 
 
 class BuildError(Exception):
@@ -154,7 +162,7 @@ def is_indexable(source):
     return not NOINDEX.search(source)
 
 
-def replace_block(source, marker, lines, anchor, page_name):
+def replace_block(source, marker, lines, anchor, page_name, indent="    "):
     """Setzt den markierten Block vor die Ankerzeile; ohne Inhalt wird er entfernt."""
     start, end = f"<!-- {marker}:start -->", f"<!-- {marker}:end -->"
     source = re.sub(rf"[ \t]*{start}.*?{end}\n", "", source, flags=re.DOTALL)
@@ -164,7 +172,7 @@ def replace_block(source, marker, lines, anchor, page_name):
     if index == -1:
         raise BuildError(f"{page_name}: „{anchor}“ fehlt.")
     line_start = source.rfind("\n", 0, index) + 1
-    block = "".join(f"    {line}\n" for line in [start, *lines, end])
+    block = "".join(f"{indent}{line}\n" for line in [start, *lines, end])
     return source[:line_start] + block + source[line_start:]
 
 
@@ -193,16 +201,69 @@ def set_head(source, title=None, description=None, canonical=None):
     return source
 
 
+def absolute_url(target):
+    return f"{SITE_URL}/" if target in ("./", "index.html") else f"{SITE_URL}/{target}"
+
+
+def breadcrumbs(trail):
+    """Sichtbarer Seitenpfad aus (Ziel, Name); der letzte Eintrag ist die aktuelle Seite."""
+    return [
+        '<nav class="breadcrumbs" aria-label="Seitenpfad">',
+        "  <ol>",
+        *(f"    <li>{link(target, label)}</li>" for target, label in trail[:-1]),
+        f'    <li aria-current="page">{text(trail[-1][1])}</li>',
+        "  </ol>",
+        "</nav>",
+    ]
+
+
+def breadcrumb_data(trail):
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": position, "name": label, "item": absolute_url(target)}
+            for position, (target, label) in enumerate(trail, 1)
+        ],
+    }
+
+
+def open_graph(title, description, url):
+    """Angaben für die Vorschaukarte, wenn jemand den Link teilt."""
+    values = (
+        ("type", "website"), ("site_name", SITE_NAME), ("locale", "de_DE"),
+        ("title", title), ("description", description), ("url", url),
+    )
+    return [f'<meta property="og:{key}" content="{attr(value)}">' for key, value in values]
+
+
+def structured_data(values):
+    payload = json.dumps({"@context": "https://schema.org", **values}, ensure_ascii=False)
+    payload = payload.replace("<", "\\u003c")
+    return [f'<script type="application/ld+json">{payload}</script>']
+
+
+def nearby_summits(summit, summits):
+    """Ziele vom selben Bahnhof zuerst, danach die nächstgelegenen."""
+    latitude, longitude = summit["coordinates"]
+    scale = math.cos(math.radians(latitude))
+
+    def rank(other):
+        distance = math.hypot(other["coordinates"][0] - latitude, (other["coordinates"][1] - longitude) * scale)
+        return other["station"] != summit["station"], distance
+
+    return sorted((other for other in summits if other["page"] != summit["page"]), key=rank)[:NEARBY_COUNT]
+
+
 # Seitentypen
 
-def render_summit_page(summit, data, station, region_page):
+def render_summit_page(summit, data, station, region_page, trail):
     name, station_name = summit["name"], summit["station"]
     page_id = summit["page"].removesuffix(".html")
     plan = f"planung.html?gipfel={page_id}&art="
     images = data["slideshows"][summit["gallery"]]
     facts = (
         ("Höhe", summit["elevation"], ""),
-        ("Weglänge", summit["distance"], ""),
+        ("Weglänge", summit["distance"].removesuffix(UNKNOWN_ELEVATION_GAIN), ""),
         ("Schwierigkeit", summit["difficulty"], f' class="difficulty difficulty-{summit["difficulty"]}"'),
         ("Zielbahnhof", station_name, ""),
         ("Gebirgsregion", summit["mountainRange"], ""),
@@ -215,7 +276,11 @@ def render_summit_page(summit, data, station, region_page):
     if station.get("page"):
         links.append(f"      <p><span>Zielbahnhof:</span> {link(station['page'], station_name)}</p>")
     links.append(f"      <p><span>Wanderregion:</span> {link(region_page, summit['region'])}</p>")
+    nearby = " · ".join(link(other["page"], other["name"]) for other in nearby_summits(summit, data["summits"]))
+    if nearby:
+        links.append(f'      <p class="summit-nearby"><span>Weitere Ziele in der Nähe:</span> {nearby}</p>')
     related = "\n".join(links)
+    crumbs = "\n".join(f"    {line}" for line in breadcrumbs(trail))
     travel_time = data["travel_times"][summit["mountainRange"]]
 
     return f"""<!doctype html>
@@ -231,7 +296,7 @@ def render_summit_page(summit, data, station, region_page):
 </head>
 <body>
   <main class="summit-page" data-summit="{page_id}">
-    <a class="back-link" href="index.html">← Zurück zur Karte</a>
+{crumbs}
     <h1 class="summit-title">{text(name)}</h1>
     <div class="quadrants">
       <section class="quadrant facts-quadrant" aria-labelledby="facts-title">
@@ -274,7 +339,7 @@ def summit_meta(summit):
     if length.startswith("Je "):
         length = "j" + length[1:]
     return (
-        f"{summit['name']} ({summit['elevation']}): mit dem Zug ab {summit['station']}",
+        f"{summit['name']} ({summit['elevation']}): Wanderung mit dem Zug",
         shorten(
             f"{summit['name']} ({summit['elevation']}) mit dem Zug ab München: "
             f"Zielbahnhof {summit['station']}, {length}, Schwierigkeit {summit['difficulty']}."
@@ -303,9 +368,14 @@ def station_links(summits, regions, hikes):
         ("Wanderregionen an dieser Bahnlinie", regions),
         ("Wanderungen von Bahnhof zu Bahnhof", hikes),
     )
+    return link_groups("station-links", "Weitere Seiten", groups)
+
+
+def link_groups(css_class, label, groups):
+    """Überschriften mit Linklisten; leere Gruppen entfallen."""
     if not any(items for _, items in groups):
         return []
-    lines = ['<nav class="station-links" aria-label="Weitere Seiten">']
+    lines = [f'<nav class="{css_class}" aria-label="{label}">']
     for title, items in groups:
         if items:
             lines += [f"  <h2>{title}</h2>", "  <ul>"]
@@ -313,6 +383,17 @@ def station_links(summits, regions, hikes):
             lines.append("  </ul>")
     lines.append("</nav>")
     return lines
+
+
+def home_links(data):
+    def listing(items):
+        return sorted(((item["page"], item["name"]) for item in items), key=lambda item: german_key(item[1]))
+
+    groups = (
+        ("Wanderregionen", listing(data["regions"])),
+        ("Ausgewählte Gipfel", listing(summit for summit in data["summits"] if summit.get("featured"))),
+    )
+    return link_groups("home-links", "Regionen und Gipfel", groups)
 
 
 def station_meta(name, summits, regions):
@@ -370,8 +451,10 @@ def build(data, sources):
     if errors:
         raise BuildError("\n".join(errors))
 
-    pages = dict(sources)
+    pages = {name: source.replace('href="index.html"', 'href="./"') for name, source in sources.items()}
     meta = {}
+    trails = {}
+    region_trail = [("./", "Karte"), ("wanderregionen.html", "Wanderregionen")]
     summit_pages = {summit["page"] for summit in data["summits"]}
     for name, source in pages.items():
         if "data-summit=" in source and name not in summit_pages:
@@ -390,8 +473,10 @@ def build(data, sources):
     stations = {station["name"]: station for station in data["points"] + data["other_stations"]}
     region_pages = {region["name"]: region["page"] for region in data["regions"]}
     for summit in data["summits"]:
+        region_page = region_pages[summit["region"]]
+        trails[summit["page"]] = [*region_trail, (region_page, summit["region"]), (summit["page"], summit["name"])]
         pages[summit["page"]] = render_summit_page(
-            summit, data, stations[summit["station"]], region_pages[summit["region"]]
+            summit, data, stations[summit["station"]], region_page, trails[summit["page"]]
         )
         meta[summit["page"]] = summit_meta(summit)
 
@@ -401,6 +486,10 @@ def build(data, sources):
         assigned = [summit for summit in data["summits"] if summit["region"] == region["name"]]
         pages[page] = replace_block(
             pages[page], "region-content", region_content(region, description, assigned), "</main>", page
+        )
+        trails[page] = [*region_trail, (page, region["name"])]
+        pages[page] = replace_block(
+            pages[page], "breadcrumbs", breadcrumbs(trails[page]), '<section class="region-intro">', page
         )
         meta[page] = (f"{region['name']}: Wandern mit dem Zug ab München", shorten(description))
 
@@ -428,7 +517,18 @@ def build(data, sources):
         pages[page] = replace_block(
             pages[page], "internal-links", station_links(summits, regions, station_hikes), BACK_TO_MAP, page
         )
+        trails[page] = [("./", "Karte"), ("bahnlinien.html", "Bahnlinien"), (page, station)]
+        pages[page] = replace_block(
+            pages[page], "breadcrumbs", breadcrumbs(trails[page]), '<p class="eyebrow">', page
+        )
         meta[page] = station_meta(station, summits, regions)
+
+    structured = {page: breadcrumb_data(trail) for page, trail in trails.items()}
+    structured["index.html"] = {"@type": "WebSite", "name": SITE_NAME, "url": absolute_url("./")}
+    for page, values in structured.items():
+        pages[page] = replace_block(
+            pages[page], "structured-data", structured_data(values), "</head>", page, indent="  "
+        )
 
     pages["wanderregionen.html"] = replace_overview(
         pages["wanderregionen.html"], overview_regions(data), "wanderregionen.html"
@@ -436,35 +536,51 @@ def build(data, sources):
     pages["bahnlinien.html"] = replace_overview(
         pages["bahnlinien.html"], overview_lines(data), "bahnlinien.html"
     )
+    pages["index.html"] = replace_block(
+        pages["index.html"], "home-links", home_links(data), '<section class="info-section"', "index.html"
+    )
 
     titles = {}
     for name, source in pages.items():
         if not is_indexable(source):
             continue
         title, description = meta.get(name, (None, None))
-        canonical = f"{SITE_URL}/" if name == "index.html" else f"{SITE_URL}/{name}"
-        pages[name] = source = set_head(source, title, description, canonical)
-        found = TITLE.search(source)
-        if not found or not found.group(1).strip() or not DESCRIPTION.search(source):
+        pages[name] = source = set_head(source, title, description, absolute_url(name))
+        found, described = TITLE.search(source), DESCRIPTION.search(source)
+        if not found or not found.group(1).strip() or not described:
             errors.append(f"{name}: Titel oder Beschreibung fehlt")
         elif found.group(1) in titles:
             errors.append(f"{name}: gleicher Titel wie {titles[found.group(1)]}")
         else:
             titles[found.group(1)] = name
+            preview = open_graph(
+                html.unescape(found.group(1).strip()), html.unescape(described.group(1)), absolute_url(name)
+            )
+            pages[name] = replace_block(source, "open-graph", preview, "</head>", name, indent="  ")
     if errors:
         raise BuildError("\n".join(errors))
     return pages
 
 
-def render_sitemap(pages):
-    ElementTree.register_namespace("", SITEMAP_NAMESPACE)
-    urlset = ElementTree.Element(f"{{{SITEMAP_NAMESPACE}}}urlset")
+def update_lastmod(pages, previous, today):
+    """Das Datum einer Seite bleibt erhalten, solange sich ihr Inhalt nicht ändert."""
+    state = {}
     for name in sorted(pages):
         if not is_indexable(pages[name]):
             continue
+        digest = hashlib.sha256(pages[name].encode("utf-8")).hexdigest()
+        old = previous.get(name, {})
+        state[name] = {"hash": digest, "date": old["date"] if old.get("hash") == digest else today}
+    return state
+
+
+def render_sitemap(lastmod):
+    ElementTree.register_namespace("", SITEMAP_NAMESPACE)
+    urlset = ElementTree.Element(f"{{{SITEMAP_NAMESPACE}}}urlset")
+    for name, entry in lastmod.items():
         url = ElementTree.SubElement(urlset, f"{{{SITEMAP_NAMESPACE}}}url")
-        location = f"{SITE_URL}/" if name == "index.html" else f"{SITE_URL}/{name}"
-        ElementTree.SubElement(url, f"{{{SITEMAP_NAMESPACE}}}loc").text = location
+        ElementTree.SubElement(url, f"{{{SITEMAP_NAMESPACE}}}loc").text = absolute_url(name)
+        ElementTree.SubElement(url, f"{{{SITEMAP_NAMESPACE}}}lastmod").text = entry["date"]
     ElementTree.indent(urlset, space="  ")
     return ElementTree.tostring(urlset, encoding="utf-8", xml_declaration=True).decode("utf-8")
 
@@ -480,21 +596,25 @@ def main():
     args = parser.parse_args()
 
     originals = {path.name: read_normalized(path) for path in ROOT.glob("*.html")}
-    sitemap_path = ROOT / "sitemap.xml"
-    if sitemap_path.exists():
-        originals[sitemap_path.name] = read_normalized(sitemap_path)
+    for file_name in ("sitemap.xml", LASTMOD_FILE):
+        if (ROOT / file_name).exists():
+            originals[file_name] = read_normalized(ROOT / file_name)
 
     try:
         pages = build(load_data(), {name: source for name, (source, _) in originals.items() if name.endswith(".html")})
     except BuildError as error:
         sys.exit(f"Build abgebrochen:\n{error}")
-    pages["sitemap.xml"] = render_sitemap({name: page for name, page in pages.items() if name.endswith(".html")})
+    page_count = len(pages)
+    previous = json.loads(originals.get(LASTMOD_FILE, ("{}", "\n"))[0])
+    lastmod = update_lastmod(pages, previous, datetime.date.today().isoformat())
+    pages["sitemap.xml"] = render_sitemap(lastmod)
+    pages[LASTMOD_FILE] = json.dumps(lastmod, indent=2, ensure_ascii=False) + "\n"
 
     changed = sorted(name for name, content in pages.items() if originals.get(name, (None,))[0] != content)
     if args.check:
         if changed:
             sys.exit(f"Nicht aktuell (bitte python scripts/build.py ausführen): {', '.join(changed)}")
-        print(f"Alles aktuell: {len(pages) - 1} Seiten.")
+        print(f"Alles aktuell: {page_count} Seiten.")
         return
     for name in changed:
         newline = originals.get(name, (None, "\n"))[1]

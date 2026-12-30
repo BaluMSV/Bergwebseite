@@ -58,10 +58,15 @@
     "Kein Treffer.": { en: "No results.", es: "Sin resultados." },
     "Über diese Karte": { en: "About this map", es: "Acerca de este mapa" },
     "Orte und Wege entdecken": { en: "Discover places and trails", es: "Descubre lugares y senderos" },
-    "Die Karte zeigt Bahnverbindungen, Wanderwege und Gipfel im südlichen Bayern. Klicke auf ein Lokomotivsymbol oder eine Bahnlinie, um das Ziel zu öffnen. Fahre über ein Gipfelsymbol oder eine gepunktete Wanderlinie, um die Details aufzurufen. Ziele, Verläufe und Bilddateien lassen sich im Hintergrund anpassen.": {
-      en: "The map shows train connections, hiking trails and peaks in southern Bavaria. Click a train icon or railway line to open its destination. Hover over a peak icon or dotted hiking trail to view details. Destinations, routes and image files can be updated in the background.",
-      es: "El mapa muestra conexiones ferroviarias, senderos y cumbres en el sur de Baviera. Haz clic en un icono de tren o una línea ferroviaria para abrir el destino. Pasa el cursor sobre una cumbre o un sendero de puntos para ver los detalles. Los destinos, recorridos e imágenes se pueden actualizar."
+    "Die Karte zeigt Bahnverbindungen, Wanderwege und Gipfel im südlichen Bayern. Klicke auf ein Lokomotivsymbol oder eine Bahnlinie, um das Ziel zu öffnen. Fahre über ein Gipfelsymbol oder eine gepunktete Wanderlinie, um die Details aufzurufen. Über der Karte stellst du ein, wie lange die Anreise höchstens dauern und wie oft du umsteigen darfst.": {
+      en: "The map shows train connections, hiking trails and peaks in southern Bavaria. Click a train icon or railway line to open its destination. Hover over a peak icon or dotted hiking trail to view details. Above the map you can set the maximum journey time and number of changes.",
+      es: "El mapa muestra conexiones ferroviarias, senderos y cumbres en el sur de Baviera. Haz clic en un icono de tren o una línea ferroviaria para abrir el destino. Pasa el cursor sobre una cumbre o un sendero de puntos para ver los detalles. Encima del mapa puedes fijar la duración máxima del viaje y el número de transbordos."
     },
+    "Karte": { en: "Map", es: "Mapa" },
+    "Regionen und Gipfel": { en: "Regions and peaks", es: "Regiones y cumbres" },
+    "Ausgewählte Gipfel": { en: "Selected peaks", es: "Cumbres seleccionadas" },
+    "Seitenpfad": { en: "Breadcrumb", es: "Ruta de navegación" },
+    "Weitere Ziele in der Nähe:": { en: "More destinations nearby:", es: "Otros destinos cercanos:" },
     "Impressum": { en: "Legal notice", es: "Aviso legal" },
     "Datenschutz": { en: "Privacy", es: "Privacidad" },
     "Kontakt": { en: "Contact", es: "Contacto" },
@@ -157,11 +162,10 @@
   const dynamicTranslations = {
     en: [
       [/^Tour der Woche: (.+)$/, "Hike of the week: $1"],
-      [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Elevation gain: not specified"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Travel from Munich Central Station: $1 minutes"],
       [/^Anreise ab München Hbf: (.+)$/, "Travel from Munich Central Station: $1"],
       [/^Ungefähre Anreisedauer ab München Hauptbahnhof \(Orientierungswert\): (.+)$/, "Approximate travel time from Munich Central Station (guide): $1"],
-      [/^(.+): mit dem Zug ab (.+)$/, "$1: by train from $2"],
+      [/^(.+): Wanderung mit dem Zug$/, "$1: hike by train"],
       [/^(.+): Wandern mit dem Zug ab München$/, "$1: Hiking by train from Munich"],
       [/^Wandern ab (.+): Touren mit dem Zug$/, "Hiking from $1: tours by train"],
       [/^3-Tage-Wetter · (.+)$/, "3-day forecast · $1"],
@@ -171,11 +175,10 @@
     ],
     es: [
       [/^Tour der Woche: (.+)$/, "Ruta de la semana: $1"],
-      [/^(.+) · Höhenmeter im Aufstieg: nicht angegeben$/, "$1 · Desnivel de subida: no especificado"],
       [/^Anreise ab München Hbf: (.+) Minuten$/, "Viaje desde la estación central de Múnich: $1 minutos"],
       [/^Anreise ab München Hbf: (.+)$/, "Viaje desde la estación central de Múnich: $1"],
       [/^Ungefähre Anreisedauer ab München Hauptbahnhof \(Orientierungswert\): (.+)$/, "Duración aproximada desde la estación central de Múnich (orientativa): $1"],
-      [/^(.+): mit dem Zug ab (.+)$/, "$1: en tren desde $2"],
+      [/^(.+): Wanderung mit dem Zug$/, "$1: ruta en tren"],
       [/^(.+): Wandern mit dem Zug ab München$/, "$1: senderismo en tren desde Múnich"],
       [/^Wandern ab (.+): Touren mit dem Zug$/, "Senderismo desde $1: rutas en tren"],
       [/^3-Tage-Wetter · (.+)$/, "Pronóstico de 3 días · $1"],

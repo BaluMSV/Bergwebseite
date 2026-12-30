@@ -23,18 +23,29 @@ body {
   margin: 0 auto;
 }
 
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-bottom: 20px;
-  color: #286849;
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: #7c8177;
   font-size: 12px;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: 8px;
+}
+
+.breadcrumbs a {
+  color: #286849;
   font-weight: 600;
   text-decoration: none;
 }
 
-.back-link:hover,
+.breadcrumbs a:hover,
 .plan-link:hover {
   text-decoration: underline;
 }
@@ -244,6 +255,10 @@ body {
 
 .summit-links p {
   margin: 0;
+}
+
+.summit-links .summit-nearby {
+  flex-basis: 100%;
 }
 
 .summit-links span {

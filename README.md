@@ -32,11 +32,24 @@ Der Build erzeugt daraus:
 - **Gipfelseiten** vollständig. Für einen neuen Gipfel reicht ein Eintrag in
   `data/summits.js`; die Seite, Links, Planung und Sitemap entstehen
   automatisch. Änderungen direkt an diesen HTML-Dateien werden überschrieben.
+  Unten verlinkt jede Gipfelseite drei weitere Ziele: zuerst vom selben
+  Bahnhof, dann die nächstgelegenen nach `coordinates`.
 - die Gipfellisten der **Regionsseiten** und die Linklisten der
   **Bahnhofsseiten** (Blöcke zwischen `region-content`- bzw.
   `internal-links`-Markierungen)
 - die Übersichten `wanderregionen.html` und `bahnlinien.html`
+- den **Linkblock unter der Karte** auf der Startseite: alle Wanderregionen und
+  die Gipfel mit `featured: true` in `data/summits.js`
+- den **Seitenpfad** (Brotkrumen) auf Gipfel-, Regions- und Bahnhofsseiten
+  sowie die strukturierten Daten dazu und für den Seitennamen
 - Titel, Beschreibung und Canonical sowie `sitemap.xml`
+- **Vorschaudaten** (Open Graph) für geteilte Links, aus Titel und
+  Beschreibung jeder Seite, derzeit ohne Bild
+
+Die Sitemap enthält je Seite das Datum der letzten Inhaltsänderung. Den Stand
+dafür speichert der Build in `scripts/lastmod.json`; diese Datei mit
+einchecken und nicht von Hand ändern. Links auf `index.html` stellt der Build
+auf `./` um, damit keine Weiterleitung entsteht.
 
 Neue Regions- oder Bahnhofsseiten werden als HTML-Datei angelegt (eine
 bestehende als Vorlage kopieren); der Build ergänzt ihre Listen und Metadaten.
@@ -48,7 +61,8 @@ Sobald eine Seite fertig ist, diese Zeile entfernen und den Build ausführen.
 
 Die Weglänge und die Höhenmeter stehen gemeinsam im Feld `distance`, zum
 Beispiel `"ca. 7 km · 850 hm im Aufstieg"`. Nicht bekannte Höhenmeter sind als
-„nicht angegeben“ gekennzeichnet. Die Reihenfolge in `data/summits.js`
+„nicht angegeben“ gekennzeichnet; dieser Zusatz erscheint nicht auf den
+Gipfelseiten. Die Reihenfolge in `data/summits.js`
 bestimmt die „Tour der Woche“.
 
 ## Leaflet-Karten

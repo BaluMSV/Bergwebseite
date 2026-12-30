@@ -7,13 +7,25 @@
   <title>München – Beispielseite</title>
   <link rel="stylesheet" href="zielseite.css">
   <script defer src="language.js"></script>
+  <!-- structured-data:start -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Karte", "item": "https://bahnberge.de/"}, {"@type": "ListItem", "position": 2, "name": "Bahnlinien", "item": "https://bahnberge.de/bahnlinien.html"}, {"@type": "ListItem", "position": 3, "name": "München", "item": "https://bahnberge.de/muenchen.html"}]}</script>
+  <!-- structured-data:end -->
 </head>
 <body>
   <main>
+    <!-- breadcrumbs:start -->
+    <nav class="breadcrumbs" aria-label="Seitenpfad">
+      <ol>
+        <li><a href="./">Karte</a></li>
+        <li><a href="bahnlinien.html">Bahnlinien</a></li>
+        <li aria-current="page">München</li>
+      </ol>
+    </nav>
+    <!-- breadcrumbs:end -->
     <p class="eyebrow">Beispielziel · südliches Bayern</p>
     <h1>München</h1>
     <p>Hier kann später die eigene Seite für den Punkt München stehen.</p>
-    <a href="index.html">← Zurück zur Karte</a>
+    <a href="./">← Zurück zur Karte</a>
   </main>
 </body>
 </html>

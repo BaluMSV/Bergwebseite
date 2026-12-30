@@ -21,6 +21,26 @@ main {
   background: #fffefa;
 }
 
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: #73786e;
+  font-size: 12px;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: 8px;
+}
+
+.breadcrumbs a {
+  margin-top: 0;
+}
+
 .summit-detail-image {
   display: block;
   width: 100%;

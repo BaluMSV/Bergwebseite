@@ -9,6 +9,32 @@
   text-decoration: underline;
 }
 
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  color: #7c8177;
+  font-size: 12px;
+}
+
+.breadcrumbs li + li::before {
+  content: "›";
+  margin-right: 8px;
+}
+
+.breadcrumbs a {
+  color: #286849;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
 .region-intro {
   margin: 0 0 20px;
 }
